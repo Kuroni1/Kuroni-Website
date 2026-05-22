@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games — KURONI Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#000;--white:#fff;--gray:#a1a1a6;
+  --border:rgba(255,255,255,.07);
+  --orange:#e8850a;--orange2:#f5a623;
+  --purple:#7246ff;--blue:#4a90ff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* ── CURSOR ── */
+.cur{width:11px;height:11px;background:#fff;border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+
+/* ── SCROLL BAR ── */
+#sb{position:fixed;top:0;left:0;height:2px;z-index:9999;background:linear-gradient(90deg,var(--purple),var(--blue),#fff);width:0%;}
+
+/* ── HEADER ── */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:.85rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.85);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);animation:slideDown .7s ease-out;}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo-wrap{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
+.logo-img{width:40px;height:40px;border-radius:10px;object-fit:cover;}
+.logo-text{font-size:1.1rem;font-weight:800;color:#fff;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.88rem;font-weight:500;transition:all .25s;position:relative;}
+.nav-links a:hover{color:#fff;}
+.nav-links a.active{color:#fff;}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--purple),var(--blue));}
+.menu-icon{cursor:pointer;display:none;}
+@media(max-width:768px){.nav-links{display:none;}.menu-icon{display:block;}}
+
+/* ── MOBILE NAV ── */
+.mob-nav{position:fixed;top:0;left:-100%;width:80%;max-width:380px;height:100vh;background:rgba(0,0,0,.98);backdrop-filter:blur(20px);z-index:1001;padding:5.5rem 2rem 2rem;transition:left .4s cubic-bezier(.4,0,.2,1);}
+.mob-nav.active{left:0;}
+.mob-nav a{display:block;color:#fff;text-decoration:none;font-size:1.6rem;font-weight:600;margin-bottom:1.6rem;opacity:0;transform:translateX(-20px);}
+.mob-nav.active a{animation:sil .5s ease-out forwards;}
+.mob-nav.active a:nth-child(2){animation-delay:.1s}.mob-nav.active a:nth-child(3){animation-delay:.2s}.mob-nav.active a:nth-child(4){animation-delay:.3s}.mob-nav.active a:nth-child(5){animation-delay:.4s}
+@keyframes sil{to{opacity:1;transform:translateX(0)}}
+.mob-nav a:hover{color:var(--purple);}
+.close-mob{position:absolute;top:1.4rem;right:1.8rem;font-size:2rem;cursor:pointer;background:none;border:none;color:#fff;transition:transform .3s;}
+.close-mob:hover{transform:rotate(90deg);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+#pcv{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.2rem;border-radius:30px;background:rgba(114,70,255,.12);border:1px solid rgba(114,70,255,.35);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#c4b0ff;margin-bottom:2rem;animation:fu .9s ease-out .2s both;}
+.hero h1{font-size:clamp(4rem,14vw,9rem);font-weight:800;letter-spacing:-.05em;background:linear-gradient(135deg,#fff 0%,#c4b0ff 45%,#70d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:.95;animation:fu .9s ease-out .3s both;}
+.hero-sub{font-size:1.1rem;color:var(--gray);margin:.8rem 0 2.5rem;animation:fu .9s ease-out .45s both;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fu .9s ease-out .6s both;}
+.btn-p{padding:.95rem 2.2rem;background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;border-radius:30px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .4s cubic-bezier(.4,0,.2,1);}
+.btn-p:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(114,70,255,.5);}
+.btn-s{padding:.95rem 2.2rem;background:transparent;color:#fff;border-radius:30px;font-weight:500;text-decoration:none;font-size:.95rem;border:1px solid var(--border);transition:all .4s;}
+.btn-s:hover{background:rgba(255,255,255,.08);transform:translateY(-5px);}
+@keyframes fu{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.18);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;animation:fu 1s ease-out 1s both;}
+.sa{width:20px;height:20px;border-right:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);transform:rotate(45deg);animation:sb 2s ease-in-out infinite;}
+@keyframes sb{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+
+/* ── SECTION COMMON ── */
+.section{padding:7rem 0;max-width:1200px;margin:0 auto;padding-left:2rem;padding-right:2rem;}
+.section-bg{background:rgba(255,255,255,.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+/* ── GEMLOX BANNER ── */
+.glx-banner{position:relative;border-radius:32px;overflow:hidden;min-height:540px;display:flex;align-items:flex-end;border:1px solid var(--border);margin-bottom:4rem;}
+.glx-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35);transition:transform .8s ease;}
+.glx-banner:hover img{transform:scale(1.04);}
+.glx-banner-grad{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.98) 0%,rgba(0,0,0,.1) 65%,transparent 100%);}
+.glx-badge{position:absolute;top:2rem;left:2rem;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;background:rgba(114,70,255,.25);border:1px solid rgba(114,70,255,.55);border-radius:30px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#c4b0ff;z-index:2;}
+.glx-content{position:relative;z-index:2;padding:2.5rem 3rem;width:100%;}
+.glx-title{font-size:clamp(3rem,8vw,5.5rem);font-weight:800;letter-spacing:-.05em;background:linear-gradient(135deg,#fff 0%,#c4b0ff 45%,#70d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:.95;margin-bottom:.6rem;}
+.glx-desc{font-size:1.05rem;color:rgba(255,255,255,.5);max-width:600px;line-height:1.8;margin-bottom:2rem;}
+.glx-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+
+/* ── IMAGE CARDS ── */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:5rem;}
+.img-card{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--border);cursor:pointer;transition:transform .45s cubic-bezier(.4,0,.2,1),box-shadow .45s;}
+.img-card:hover{transform:translateY(-12px) scale(1.03);box-shadow:0 28px 70px rgba(0,0,0,.7);}
+.img-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:brightness(.62);transition:filter .5s,transform .5s;}
+.img-card:hover img{filter:brightness(.8);transform:scale(1.06);}
+.img-card-grad{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,transparent 55%);}
+.img-card-label{position:absolute;bottom:1.2rem;left:1.5rem;}
+.img-card-eye{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,200,50,.5);margin-bottom:.25rem;}
+.img-card-name{font-size:1.05rem;font-weight:700;}
+
+/* ── NINE COUNTRIES ── */
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-bottom:5rem;}
+.country-card{border-radius:18px;padding:1.4rem;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);user-select:none;position:relative;overflow:hidden;}
+.country-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;}
+.country-card:hover::before{opacity:1;}
+.country-card:hover{transform:translateY(-8px);}
+.country-lore{display:none;margin-top:1rem;padding-top:1rem;}
+.country-lore p{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.65;}
+.country-lore .islands{font-size:.72rem;margin-top:.5rem;}
+.tap-hint{font-size:.64rem;color:rgba(255,255,255,.2);margin-top:.6rem;}
+
+/* ── SYSTEMS ── */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:5rem;}
+.sys-card{padding:2rem;border-radius:22px;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.sys-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .4s;}
+.sys-card:hover::after{opacity:1;}
+.sys-card:hover{transform:translateY(-10px);}
+.sys-icon{font-size:2.2rem;margin-bottom:1rem;display:block;animation:flt 5s ease-in-out infinite;}
+.sys-card:nth-child(2) .sys-icon{animation-delay:.8s}
+.sys-card:nth-child(3) .sys-icon{animation-delay:1.6s}
+.sys-card:nth-child(4) .sys-icon{animation-delay:2.4s}
+.sys-card:nth-child(5) .sys-icon{animation-delay:3.2s}
+.sys-card:nth-child(6) .sys-icon{animation-delay:4s}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.code-block{padding:.9rem;border-radius:12px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06);font-size:.66rem;font-family:monospace;color:rgba(255,255,255,.25);line-height:1.9;margin-top:.8rem;}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+.tag{padding:.22rem .6rem;border-radius:8px;font-size:.68rem;}
+
+/* ── MUSIC PLAYER ── */
+.music-section{padding:7rem 0;background:rgba(0,0,0,1);border-top:1px solid var(--border);}
+.music-inner{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.music-player{background:rgba(255,255,255,.018);border:1px solid var(--border);border-radius:32px;overflow:hidden;}
+.mp-header{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.mp-title{font-size:1.3rem;font-weight:700;}
+.mp-subtitle{color:var(--gray);font-size:.85rem;margin-top:.2rem;}
+.mp-now-playing{display:flex;align-items:center;gap:1rem;}
+.np-bars{display:flex;gap:3px;align-items:flex-end;height:20px;}
+.np-bar{width:3px;background:linear-gradient(180deg,var(--purple),var(--blue));border-radius:2px;animation:bars 1.2s ease-in-out infinite;}
+.np-bar:nth-child(1){height:8px;animation-delay:0s}
+.np-bar:nth-child(2){height:16px;animation-delay:.2s}
+.np-bar:nth-child(3){height:12px;animation-delay:.1s}
+.np-bar:nth-child(4){height:20px;animation-delay:.3s}
+.np-bar:nth-child(5){height:10px;animation-delay:.15s}
+@keyframes bars{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.np-bars.paused .np-bar{animation-play-state:paused;}
+.np-label{font-size:.82rem;color:var(--gray);}
+.np-name{font-size:.95rem;font-weight:600;color:#fff;}
+
+.track-list{padding:1rem;}
+.track{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:16px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.track::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .3s;}
+.track:hover::before{opacity:1;}
+.track:hover{transform:translateX(4px);}
+.track.active{background:rgba(255,255,255,.04);}
+.track.active .track-name{color:#fff;}
+.track-num{width:28px;font-size:.78rem;color:rgba(255,255,255,.25);text-align:center;flex-shrink:0;}
+.track.active .track-num{display:none;}
+.play-icon{display:none;width:28px;text-align:center;font-size:.95rem;color:var(--purple);}
+.track.active .play-icon{display:block;}
+.track-org-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.track-info{flex:1;min-width:0;}
+.track-name{font-size:.92rem;font-weight:600;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.track-org{font-size:.76rem;color:rgba(255,255,255,.38);margin-top:.1rem;}
+.track-dur{font-size:.76rem;color:rgba(255,255,255,.3);flex-shrink:0;}
+
+.mp-controls{padding:1.5rem 2rem;border-top:1px solid var(--border);}
+.progress-area{margin-bottom:1rem;}
+.progress-bar-wrap{width:100%;height:4px;background:rgba(255,255,255,.08);border-radius:2px;cursor:pointer;position:relative;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:2px;transition:width .2s linear;width:0%;}
+.progress-bar-thumb{width:12px;height:12px;background:#fff;border-radius:50%;position:absolute;top:50%;transform:translateY(-50%);margin-left:-6px;box-shadow:0 0 8px rgba(114,70,255,.6);transition:left .2s linear;left:0%;}
+.time-row{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.3);margin-top:.5rem;}
+.controls-row{display:flex;align-items:center;justify-content:center;gap:1.5rem;}
+.ctrl-btn{background:none;border:none;color:rgba(255,255,255,.55);cursor:pointer;font-size:1.1rem;padding:.5rem;transition:all .25s;border-radius:50%;}
+.ctrl-btn:hover{color:#fff;background:rgba(255,255,255,.08);}
+.play-btn{width:50px;height:50px;background:linear-gradient(135deg,var(--purple),var(--blue));border:none;border-radius:50%;color:#fff;font-size:1.2rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(114,70,255,.4);}
+.play-btn:hover{transform:scale(1.1);box-shadow:0 10px 30px rgba(114,70,255,.6);}
+
+/* ── QUOTE SECTION ── */
+.quote-section{text-align:center;padding:5rem 2rem;border-radius:28px;background:rgba(255,255,255,.018);border:1px solid var(--border);margin-top:3rem;}
+.quote-text{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-bottom:1.2rem;}
+.quote-sub{color:rgba(255,255,255,.35);font-size:.92rem;max-width:600px;margin:0 auto 2.5rem;line-height:1.85;}
+
+/* ── SOCIAL FOOTER ── */
+.social-bar{border-top:1px solid var(--border);padding:2.5rem 2rem 2rem;text-align:center;}
+.social-bar-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+.social-lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);}
+.social-links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.sc{display:flex;align-items:center;gap:.75rem;padding:.8rem 1.5rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-decoration:none;color:#fff;font-weight:500;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;border-radius:inherit;}
+.sc:hover{transform:translateY(-7px) scale(1.04);}
+.sc:hover::before{opacity:1;}
+.sc-yt::before{background:linear-gradient(135deg,rgba(255,0,0,.15),transparent);}
+.sc-yt:hover{box-shadow:0 12px 40px rgba(255,0,0,.2);border-color:rgba(255,0,0,.3);}
+.sc-tt::before{background:linear-gradient(135deg,rgba(0,242,234,.08),rgba(238,29,82,.08));}
+.sc-tt:hover{box-shadow:0 12px 40px rgba(0,200,200,.15);border-color:rgba(0,200,200,.25);}
+.sc-ig::before{background:linear-gradient(135deg,rgba(255,100,50,.1),rgba(200,50,200,.1));}
+.sc-ig:hover{box-shadow:0 12px 40px rgba(200,80,50,.2);border-color:rgba(200,80,150,.3);}
+.si{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex-shrink:0;}
+.sname{display:block;font-size:.9rem;font-weight:600;position:relative;z-index:1;}
+.shandle{display:block;font-size:.7rem;color:var(--gray);position:relative;z-index:1;}
+
+/* ── FOOTER ── */
+footer{max-width:1100px;margin:0 auto;padding:4rem 2rem 2rem;border-top:1px solid var(--border);}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:3rem;margin-bottom:3rem;}
+.ft-logo p{color:var(--gray);font-size:.88rem;line-height:1.7;margin-top:.8rem;}
+.fc h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin-bottom:1.2rem;font-weight:600;}
+.fc ul{list-style:none;}
+.fc li{margin-bottom:.7rem;}
+.fc a{color:#fff;text-decoration:none;font-size:.88rem;transition:all .2s;display:inline-block;}
+.fc a:hover{color:var(--purple);transform:translateX(4px);}
+.fb{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem;}
+.fb p,.fb a{color:var(--gray);font-size:.8rem;text-decoration:none;}
+.fb a{margin-left:1.5rem;transition:color .2s;}
+.fb a:hover{color:#fff;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.4,0,.2,1);}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.25s}.rv-d3{transition-delay:.38s}
+
+/* ── 3D TILT ── */
+.tilt{transform-style:preserve-3d;perspective:1200px;}
+.tilt-inner{transition:box-shadow .5s ease,border-color .4s;}
+
+@media(max-width:768px){
+  .glx-content{padding:2rem 1.5rem;}
+  .section{padding:4rem 1.5rem;}
+  header{padding:.7rem 1.2rem;}
+  .controls-row{gap:1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+<div id="sb"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="menu-icon" onclick="openMob()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </div>
+  <a href="index.html" class="logo-wrap">
+    <img src="kuroni_logo_new.png" alt="KURONI" class="logo-img">
+    <span class="logo-text">KURONI</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="games.html" class="active">Games</a>
+    <a href="webdesign.html">Web Design</a>
+    <a href="reminder-clip.html">Reminder Clip</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mob-nav" id="mobNav">
+  <button class="close-mob" onclick="closeMob()">×</button>
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="games.html" onclick="closeMob()">Games</a>
+  <a href="webdesign.html" onclick="closeMob()">Web Design</a>
+  <a href="reminder-clip.html" onclick="closeMob()">Reminder Clip</a>
+  <a href="about.html" onclick="closeMob()">About</a>
+  <a href="contact.html" onclick="closeMob()">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="pcv"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">◆ KURONI Studio · Game Development</div>
+    <h1>Our Games</h1>
+    <p class="hero-sub">Worlds built from scratch. Systems that reward mastery.</p>
+    <div class="hero-btns">
+      <a href="#gemlox" class="btn-p">Explore Gemlox →</a>
+      <a href="#music" class="btn-s">Battle Music ♪</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="sa"></div></div>
+</section>
+
+<!-- GEMLOX SECTION -->
+<div id="gemlox">
+<div class="section">
+
+  <!-- Banner -->
+  <div class="glx-banner rv tilt" data-tilt>
+    <img src="gemlox_cover.jpeg" alt="Gemlox">
+    <div class="glx-banner-grad"></div>
+    <div class="glx-badge">◆ In Development — Roblox Platform</div>
+    <div class="glx-content tilt-inner">
+      <div class="glx-title">GEMLOX</div>
+      <p class="glx-desc">A high-scaling anime RPG built on divine Gems, racial identity, and multiplicative combat. Nine nations. Nine races. Infinite power — if you can control it.</p>
+      <div class="glx-btns">
+        <a href="#nations" class="btn-p">Explore the World →</a>
+        <a href="#music" class="btn-s">♪ Battle Soundtrack</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image cards -->
+  <div class="img-grid">
+    <div class="img-card rv">
+      <img src="gemlox_cover.jpeg" alt="Characters">
+      <div class="img-card-grad"></div>
+      <div class="img-card-label">
+        <div class="img-card-eye">Characters</div>
+        <div class="img-card-name">Fire vs Lightning</div>
+      </div>
+    </div>
+    <div class="img-card rv rv-d1">
+      <img src="gemlox_castle.jpeg" alt="Sunward Castle">
+      <div class="img-card-grad"></div>
+      <div class="img-card-label">
+        <div class="img-card-eye">World Design · Asahi No Kuni</div>
+        <div class="img-card-name">Sunward Castle Base</div>
+      </div>
+    </div>
+    <div class="img-card rv rv-d2">
+      <img src="gemlox_art.jpeg" alt="Oni Art">
+      <div class="img-card-grad"></div>
+      <div class="img-card-label">
+        <div class="img-card-eye">Cultural Art · Oni Nation</div>
+        <div class="img-card-name">Asahi No Kuni Tapestry</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- NINE NATIONS -->
+<div id="nations" style="background:rgba(255,255,255,.012);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div class="section">
+  <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.4rem;" class="rv">The Nine Countries</h2>
+  <p style="color:rgba(255,255,255,.38);font-size:.92rem;margin-bottom:3rem;" class="rv rv-d1">九つの国の伝承 — Each nation a civilization. Each race a philosophy. Tap any card for lore.</p>
+
+  <div class="country-grid">
+    <div class="country-card rv" style="background:rgba(255,200,50,.04);border:1px solid rgba(255,200,50,.2);" onclick="toggleL('l1')" onmouseover="this.style.background='rgba(255,200,50,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(255,200,50,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">☀️</div>
+      <div style="font-weight:700;font-size:.95rem;">Asahi No Kuni</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">旭の国</div>
+      <div style="font-size:.76rem;color:rgba(255,200,50,.85);margin-bottom:.2rem;">Oni · Light</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Archipelago · Japan</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l1" class="country-lore" style="border-top:1px solid rgba(255,200,50,.15);">
+        <p>One of the oldest structured civilizations. Light represents Order, Revelation, and Authority. Oni culture emphasizes honor, hierarchy, discipline, and structured social systems.</p>
+        <div class="islands" style="color:rgba(255,200,50,.45);">Islands: Ashihara · Mizuho · Yamato · Eishū</div>
+      </div>
+    </div>
+
+    <div class="country-card rv rv-d1" style="background:rgba(255,80,30,.04);border:1px solid rgba(255,80,30,.2);" onclick="toggleL('l2')" onmouseover="this.style.background='rgba(255,80,30,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(255,80,30,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">🐉</div>
+      <div style="font-weight:700;font-size:.95rem;">Ming Zhou</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">冥州</div>
+      <div style="font-size:.76rem;color:rgba(255,100,50,.85);margin-bottom:.2rem;">Dragonkin · Fire</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Empire · China</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l2" class="country-lore" style="border-top:1px solid rgba(255,80,30,.15);">
+        <p>An ancient centralized empire. Fire represents Dominion, Rebirth, and Conquest. Dragonkin are a primordial apex race who understand deeper truths of the world beyond all others.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv rv-d2" style="background:rgba(100,150,255,.04);border:1px solid rgba(100,150,255,.2);" onclick="toggleL('l3')" onmouseover="this.style.background='rgba(100,150,255,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(100,150,255,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">⚡</div>
+      <div style="font-weight:700;font-size:.95rem;">Fulgur</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(150,180,255,.85);margin-bottom:.2rem;">Titan · Lightning</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Heroic · Greece</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l3" class="country-lore" style="border-top:1px solid rgba(100,150,255,.15);">
+        <p>Built on mythology and heroic legacy. Lightning symbolizes Power, Authority, and Divine Punishment. Titans value strength, war, and legendary accomplishments above all.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv" style="background:rgba(50,200,80,.04);border:1px solid rgba(50,200,80,.2);" onclick="toggleL('l4')" onmouseover="this.style.background='rgba(50,200,80,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(50,200,80,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">🌿</div>
+      <div style="font-weight:700;font-size:.95rem;">Pflanze</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(80,220,100,.85);margin-bottom:.2rem;">Elf · Nature</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Forest · Germany</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l4" class="country-lore" style="border-top:1px solid rgba(50,200,80,.15);">
+        <p>Forest-bound civilization rejecting uncontrolled growth. Nature represents Growth, Harmony, and Cycle. Elves possess long lifespans and deep historical memory spanning millennia.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv rv-d1" style="background:rgba(50,150,255,.04);border:1px solid rgba(50,150,255,.2);" onclick="toggleL('l5')" onmouseover="this.style.background='rgba(50,150,255,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(50,150,255,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">🌊</div>
+      <div style="font-weight:700;font-size:.95rem;">Abzu</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(80,160,255,.85);margin-bottom:.2rem;">Fishmen · Water</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Underwater · Iraq</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l5" class="country-lore" style="border-top:1px solid rgba(50,150,255,.15);">
+        <p>An ancient underwater civilization older than recorded history. Water represents Survival, Adaptation, and the Abyss. They preserve submerged ruins from forgotten eras.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv rv-d2" style="background:rgba(200,150,255,.04);border:1px solid rgba(200,150,255,.2);" onclick="toggleL('l6')" onmouseover="this.style.background='rgba(200,150,255,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(200,150,255,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">⏳</div>
+      <div style="font-weight:700;font-size:.95rem;">Felwa</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(200,160,255,.85);margin-bottom:.2rem;">Angel · Time</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Ritual · Persia</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l6" class="country-lore" style="border-top:1px solid rgba(200,150,255,.15);">
+        <p>Angels act as observers of temporal order, not rulers. Time represents Sequence, Causality, and Consequence. Ritualistic and structured — they rarely intervene openly.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv" style="background:rgba(100,220,255,.04);border:1px solid rgba(100,220,255,.2);" onclick="toggleL('l7')" onmouseover="this.style.background='rgba(100,220,255,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(100,220,255,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">🌬️</div>
+      <div style="font-weight:700;font-size:.95rem;">Khazar</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(120,230,255,.85);margin-bottom:.2rem;">Beastmen · Wind</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Nomadic · Mongolia</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l7" class="country-lore" style="border-top:1px solid rgba(100,220,255,.15);">
+        <p>Nomadic civilization rejecting permanent borders. Wind symbolizes Freedom, Instinct, and Movement. Strong oral tradition — almost no written history exists, by choice.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv rv-d1" style="background:rgba(180,130,80,.04);border:1px solid rgba(180,130,80,.2);" onclick="toggleL('l8')" onmouseover="this.style.background='rgba(180,130,80,.1)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(180,130,80,.04)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">⛰️</div>
+      <div style="font-weight:700;font-size:.95rem;">Felsen</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(200,160,100,.85);margin-bottom:.2rem;">Dwarf · Rock</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Mountain · Sweden</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l8" class="country-lore" style="border-top:1px solid rgba(180,130,80,.15);">
+        <p>Mountain and subterranean kingdom. Rock represents Stability, Endurance, and Structure. Masters of engineering and metallurgy — a major trading partner across all nine nations.</p>
+      </div>
+    </div>
+
+    <div class="country-card rv rv-d2" style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.12);" onclick="toggleL('l9')" onmouseover="this.style.background='rgba(255,255,255,.07)';this.style.transform='translateY(-8px) rotateX(4deg)'" onmouseout="this.style.background='rgba(255,255,255,.025)';this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.5rem;">📚</div>
+      <div style="font-weight:700;font-size:.95rem;">Victoria</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.4rem;">&nbsp;</div>
+      <div style="font-size:.76rem;color:rgba(220,220,220,.85);margin-bottom:.2rem;">Human · Knowledge</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.3);">Intellect · Britain</div>
+      <div class="tap-hint">Tap for lore ↓</div>
+      <div id="l9" class="country-lore" style="border-top:1px solid rgba(255,255,255,.1);">
+        <p>Humans compensate limited elemental power with intellect. Knowledge represents Learning, Logic, and Manipulation of Truth. Birthplace of hidden cybernetic research facilities.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SYSTEMS -->
+<div class="section">
+  <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.4rem;" class="rv">Systems &amp; Mechanics</h2>
+  <p style="color:rgba(255,255,255,.38);font-size:.92rem;margin-bottom:3rem;" class="rv rv-d1">Power in Gemlox is not given — it is bound, optimized, and risked.</p>
+
+  <div class="sys-grid">
+    <div class="sys-card rv" style="background:rgba(114,70,255,.05);border:1px solid rgba(114,70,255,.22);" onmouseover="this.style.background='rgba(114,70,255,.11)';this.style.transform='translateY(-10px) rotateY(-3deg)'" onmouseout="this.style.background='rgba(114,70,255,.05)';this.style.transform=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(114,70,255,.6),transparent);"></div>
+      <span class="sys-icon">⚔️</span>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Multiplicative Combat</h3>
+      <p style="color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;margin-bottom:.8rem;">Damage scales through layered multipliers. Every build decision compounds permanently.</p>
+      <div class="code-block">(Base × Attack)<br>× Crit Modifier<br>× Elemental Mod<br>× Defense Cuts<br>× Mitigation Layers</div>
+    </div>
+    <div class="sys-card rv rv-d1" style="background:rgba(70,180,255,.05);border:1px solid rgba(70,180,255,.22);" onmouseover="this.style.background='rgba(70,180,255,.11)';this.style.transform='translateY(-10px) rotateY(-3deg)'" onmouseout="this.style.background='rgba(70,180,255,.05)';this.style.transform=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(70,180,255,.6),transparent);"></div>
+      <span class="sys-icon">💎</span>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Gem Binding</h3>
+      <p style="color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;margin-bottom:.8rem;">Bind divine Gems to your soul. More power — more instability.</p>
+      <div class="tag-row">
+        <span class="tag" style="background:rgba(70,180,255,.1);color:rgba(120,200,255,.8);">Modify Skills</span>
+        <span class="tag" style="background:rgba(70,180,255,.1);color:rgba(120,200,255,.8);">Alter Scaling</span>
+        <span class="tag" style="background:rgba(70,180,255,.1);color:rgba(120,200,255,.8);">Elemental Synergy</span>
+        <span class="tag" style="background:rgba(70,180,255,.1);color:rgba(120,200,255,.8);">Unlock Forms</span>
+      </div>
+    </div>
+    <div class="sys-card rv rv-d2" style="background:rgba(255,50,50,.05);border:1px solid rgba(255,50,50,.22);" onmouseover="this.style.background='rgba(255,50,50,.1)';this.style.transform='translateY(-10px) rotateY(-3deg)'" onmouseout="this.style.background='rgba(255,50,50,.05)';this.style.transform=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,50,50,.6),transparent);"></div>
+      <span class="sys-icon">🌑</span>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Hollow State</h3>
+      <p style="color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;margin-bottom:.8rem;">High-risk transformation from instability. Massive amplification, reduced control, potential long-term penalties.</p>
+      <div style="padding:.8rem;border-radius:12px;background:rgba(255,50,50,.08);border:1px solid rgba(255,50,50,.15);font-size:.74rem;color:rgba(255,120,120,.9);font-weight:700;">⚠ Hollow is not free power. It is a gamble.</div>
+    </div>
+    <div class="sys-card rv" style="background:rgba(255,180,50,.05);border:1px solid rgba(255,180,50,.22);" onmouseover="this.style.background='rgba(255,180,50,.11)';this.style.transform='translateY(-10px) rotateY(3deg)'" onmouseout="this.style.background='rgba(255,180,50,.05)';this.style.transform=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,180,50,.6),transparent);"></div>
+      <span class="sys-icon">🔮</span>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Trinket Optimization</h3>
+      <p style="color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;margin-bottom:.8rem;">Randomized substats. Percentage-based stats are rare but hit hard.</p>
+      <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem;">
+        <div style="display:flex;justify-content:space-between;font-size:.75rem;"><span style="color:rgba(255,180,50,.85);">% Crit Dmg</span><span style="color:rgba(255,255,255,.28);">Rare · High Impact</span></div>
+        <div style="height:1px;background:rgba(255,255,255,.06);"></div>
+        <div style="display:flex;justify-content:space-between;font-size:.75rem;"><span style="color:rgba(255,255,255,.5);">Flat Attack</span><span style="color:rgba(255,255,255,.28);">Common · Lower Impact</span></div>
+      </div>
+    </div>
+    <div class="sys-card rv rv-d1" style="background:rgba(80,220,80,.05);border:1px solid rgba(80,220,80,.22);" onmouseover="this.style.background='rgba(80,220,80,.1)';this.style.transform='translateY(-10px) rotateY(3deg)'" onmouseout="this.style.background='rgba(80,220,80,.05)';this.style.transform=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(80,220,80,.6),transparent);"></div>
+      <span class="sys-icon">❤️</span>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">HP &amp; Racial Stats</h3>
+      <p style="color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;margin-bottom:.8rem;">HP scales from racial base × level × defense × equipment.</p>
+      <div style="display:flex;flex-direction:column;gap:.3rem;">
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">⚡ Titans — highest HP scaling</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">📚 Humans — lower base, superior optimization</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">⏳ Angels — possible regen modifiers</div>
+      </div>
+    </div>
+    <div class="sys-card rv rv-d2" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);" onmouseover="this.style.background='rgba(255,255,255,.07)';this.style.transform='translateY(-10px) rotateY(3deg)'" onmouseout="this.style.background='rgba(255,255,255,.03)';this.style.transform=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);"></div>
+      <span class="sys-icon">📈</span>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Progression</h3>
+      <p style="color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;margin-bottom:.8rem;">The world never stops scaling.</p>
+      <div style="display:flex;flex-direction:column;gap:.3rem;">
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">🔢 Level cap 5,000+</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">⚔️ Organization Wars</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">🏆 Tournament Circuits</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">🗺️ Territory Control</div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.38);">🌑 Boss Raids &amp; World Events</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC SECTION -->
+<div id="music" class="music-section">
+<div class="music-inner">
+  <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.4rem;" class="rv">Organization Battle Music</h2>
+  <p style="color:rgba(255,255,255,.38);font-size:.92rem;margin-bottom:3rem;" class="rv rv-d1">Every faction in Gemlox has its own PvP theme. Ten organizations. Ten sounds. One war.</p>
+
+  <div class="music-player rv">
+    <div class="mp-header">
+      <div>
+        <div class="mp-title">GEMLOX OST — PvP Themes</div>
+        <div class="mp-subtitle">Organization Battle Soundtrack · 9 Tracks</div>
+      </div>
+      <div class="mp-now-playing">
+        <div class="np-bars paused" id="npBars">
+          <div class="np-bar"></div>
+          <div class="np-bar"></div>
+          <div class="np-bar"></div>
+          <div class="np-bar"></div>
+          <div class="np-bar"></div>
+        </div>
+        <div>
+          <div class="np-label">Now Playing</div>
+          <div class="np-name" id="npName">— Select a track —</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-list" id="trackList">
+      <!-- tracks injected by JS -->
+    </div>
+
+    <div class="mp-controls">
+      <div class="progress-area">
+        <div class="progress-bar-wrap" id="progWrap" onclick="seekTo(event)">
+          <div class="progress-bar-fill" id="progFill"></div>
+          <div class="progress-bar-thumb" id="progThumb"></div>
+        </div>
+        <div class="time-row">
+          <span id="tCur">0:00</span>
+          <span id="tDur">0:00</span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <button class="ctrl-btn" onclick="prevTrack()" title="Previous">&#9664;&#9664;</button>
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">&#9654;</button>
+        <button class="ctrl-btn" onclick="nextTrack()" title="Next">&#9654;&#9654;</button>
+        <input type="range" min="0" max="1" step=".01" value=".8" style="width:80px;accent-color:var(--purple);cursor:pointer;" oninput="setVol(this.value)" title="Volume">
+        <span style="font-size:.72rem;color:rgba(255,255,255,.25);">VOL</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- QUOTE -->
+<div class="section">
+  <div class="quote-section rv">
+    <div class="quote-text">Power is mathematical.<br><span style="color:rgba(255,255,255,.28);">But legacy is cultural.</span></div>
+    <p class="quote-sub">Gemlox is designed around build optimization depth, cultural identity through race and nation, risk vs reward, and long-term narrative-driven worldbuilding.</p>
+    <a href="kuroni-enhanced.html#contact" class="btn-p">Follow Development →</a>
+  </div>
+</div>
+
+<!-- SOCIAL BAR -->
+<div class="social-bar">
+  <div class="social-bar-inner">
+    <span class="social-lbl">Follow Us</span>
+    <div class="social-links">
+      <a href="#" target="_blank" class="sc sc-yt" id="ytL">
+        <div class="si" style="background:rgba(255,0,0,.12);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff3333"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.7 12 21.8 12 21.8s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1C23.8 8.5 23.5 6.2 23.5 6.2zM9.7 15.5V8.4l8 3.6-8 3.5z"/></svg></div>
+        <div><span class="sname">YouTube</span><span class="shandle" id="ytH">@KURONI</span></div>
+      </a>
+      <a href="#" target="_blank" class="sc sc-tt" id="ttL">
+        <div class="si" style="background:rgba(0,242,234,.08);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.13 8.13 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg></div>
+        <div><span class="sname">TikTok</span><span class="shandle" id="ttH">@KURONI</span></div>
+      </a>
+      <a href="#" target="_blank" class="sc sc-ig" id="igL">
+        <div class="si" style="background:rgba(200,100,50,.1);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8650a" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e8650a" stroke="none"/></svg></div>
+        <div><span class="sname">Instagram</span><span class="shandle" id="igH">@KURONI</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-logo">
+      <a href="index.html" class="logo-wrap"><img src="kuroni_logo_new.png" alt="KURONI" class="logo-img"><span class="logo-text">KURONI</span></a>
+      <p>黒鬼 — Black Demons. Premium digital products. Based in Japan.</p>
+    </div>
+    <div class="fc"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="games.html">Games</a></li><li><a href="webdesign.html">Web Design</a></li><li><a href="reminder-clip.html">Reminder Clip</a></li></ul></div>
+    <div class="fc"><h4>Company</h4><ul><li><a href="kuroni-enhanced.html#about">About Us</a></li><li><a href="kuroni-enhanced.html#contact">Contact</a></li></ul></div>
+    <div class="fc"><h4>Contact</h4><ul><li><a href="/cdn-cgi/l/email-protection#345f41465b5a5d475158515740745359555d581a575b59"><span class="__cf_email__" data-cfemail="d7bca2a5b8b9bea4b2bbb2b4a397b0bab6bebbf9b4b8ba">[email&#160;protected]</span></a></li></ul></div>
+  </div>
+  <div class="fb"><p>© 2024 KURONI. All rights reserved.</p><div><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),crn=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;crn.style.left=rx+'px';crn.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.country-card,.img-card,.sys-card,.track').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='17px';cur.style.height='17px';crn.style.width='48px';crn.style.height='48px';cur.style.background='var(--purple)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='11px';cur.style.height='11px';crn.style.width='34px';crn.style.height='34px';cur.style.background='#fff';});
+});
+
+// ── SCROLL BAR ──
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('sb').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+
+// ── MOBILE NAV ──
+function openMob(){document.getElementById('mobNav').classList.add('active');}
+function closeMob(){document.getElementById('mobNav').classList.remove('active');}
+
+// ── PARTICLES ──
+// Particles handled by theme system
+
+// ── 3D TILT ──
+document.querySelectorAll('[data-tilt]').forEach(w=>{
+  const inner=w.querySelector('.tilt-inner')||w;
+  w.addEventListener('mousemove',e=>{
+    const r=w.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*16,y=((e.clientY-r.top)/r.height-.5)*-12;
+    inner.style.transform=`perspective(1200px) rotateY(${x}deg) rotateX(${y}deg) scale3d(1.02,1.02,1.02)`;
+  });
+  w.addEventListener('mouseleave',()=>{inner.style.transform='';});
+});
+
+// ── REVEAL ──
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.06}).observe&&document.querySelectorAll('.rv').forEach(el=>new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.06}).observe(el));
+
+// ── LORE TOGGLE ──
+function toggleL(id){const el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
+
+// ── SOCIAL LINKS ──
+function loadSocials(){const s=JSON.parse(localStorage.getItem('kuroni_socials')||'{}');function hf(u){const m=u&&u.match(/@[\w.]+/);return m?m[0]:'@KURONI';}if(s.yt){document.getElementById('ytL').href=s.yt;document.getElementById('ytH').textContent=hf(s.yt);}if(s.tt){document.getElementById('ttL').href=s.tt;document.getElementById('ttH').textContent=hf(s.tt);}if(s.ig){document.getElementById('igL').href=s.ig;document.getElementById('igH').textContent=hf(s.ig);}}
+loadSocials();
+
+// ── MUSIC PLAYER ──
+const TRACKS=[
+  {file:'Break.mp3',         name:'Break',                    org:'Revolutionary Army', icon:'🔥', color:'rgba(255,80,30'},
+  {file:'Clean_Cut.mp3',     name:'Clean Cut',                org:'Assassins',          icon:'🗡️', color:'rgba(180,180,180'},
+  {file:'Fortune_Favors_the_Bold.mp3', name:'Fortune Favors the Bold', org:'Adventurers', icon:'⚗️', color:'rgba(255,200,50'},
+  {file:'Iron_Unbound.mp3',  name:'Iron Unbound',             org:'Knights',            icon:'🛡️', color:'rgba(100,160,255'},
+  {file:'Life_Contract.mp3', name:'Life Contract',            org:'Samurai',            icon:'⚔️', color:'rgba(255,140,0'},
+  {file:'March_of_Absolute_Authority.mp3',name:'March of Absolute Authority',org:'Marines', icon:'⚓', color:'rgba(50,120,255'},
+  {file:'Marked.mp3',        name:'Marked',                   org:'Bounty Hunters',     icon:'💰', color:'rgba(200,150,50'},
+  {file:'Steel_on_the_Open_Tide.mp3',name:'Steel on the Open Tide',org:'Pirates',      icon:'☠️', color:'rgba(0,140,170'},
+  {file:'The_Shadow.mp3',    name:'The Shadow',               org:'Ninjas',             icon:'🌑', color:'rgba(150,100,255'},
+  {file:'Violence.mp3',      name:'Violence',                 org:'Underworld Warriors',icon:'💀', color:'rgba(200,50,50'},
+];
+
+// ── MUSIC PLAYER (fixed) ──
+let curAudio = null, curIdx = -1, isPlaying = false;
+
+function fmt(s){
+  if(!s||isNaN(s)||!isFinite(s))return'0:00';
+  const m=Math.floor(s/60),sec=Math.floor(s%60);
+  return m+':'+(sec<10?'0':'')+sec;
+}
+
+function buildTrackList(){
+  const tl=document.getElementById('trackList');
+  tl.innerHTML=TRACKS.map((t,i)=>`
+    <div class="track" id="track${i}" onclick="playTrack(${i})">
+      <div class="track-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="play-icon">▶</div>
+      <div class="track-org-badge" style="background:${t.color},.12);border:1px solid ${t.color},.25);">${t.icon}</div>
+      <div class="track-info">
+        <div class="track-name">${t.name}</div>
+        <div class="track-org">${t.org}</div>
+      </div>
+      <div class="track-dur" id="dur${i}">—:——</div>
+    </div>
+  `).join('');
+  // Preload durations non-blocking
+  TRACKS.forEach((t,i)=>{
+    const tmp=new Audio();
+    tmp.preload='metadata';
+    tmp.addEventListener('loadedmetadata',()=>{
+      const el=document.getElementById('dur'+i);
+      if(el) el.textContent=fmt(tmp.duration);
+    },{once:true});
+    tmp.src=t.file;
+  });
+}
+
+function playTrack(i){
+  // Stop previous cleanly
+  if(curAudio){
+    curAudio.pause();
+    curAudio.src='';
+    curAudio=null;
+  }
+  isPlaying=false;
+  document.querySelectorAll('.track').forEach(t=>t.classList.remove('active'));
+  const row=document.getElementById('track'+i);
+  if(row) row.classList.add('active');
+  curIdx=i;
+
+  const a=new Audio(TRACKS[i].file);
+  a.preload='auto';
+  const volEl=document.querySelector('input[type=range]');
+  a.volume=volEl?parseFloat(volEl.value):.8;
+  curAudio=a;
+
+  a.addEventListener('timeupdate',updateProgress);
+  a.addEventListener('ended',()=>nextTrack());
+
+  a.play().then(()=>{
+    isPlaying=true;
+    document.getElementById('playBtn').innerHTML='&#9646;&#9646;';
+    document.getElementById('npName').textContent=TRACKS[i].name+' — '+TRACKS[i].org;
+    document.getElementById('npBars').classList.remove('paused');
+  }).catch(err=>{
+    console.warn('Audio play error:',err);
+    document.getElementById('npName').textContent='Error loading: '+TRACKS[i].name;
+  });
+}
+
+function updateProgress(){
+  if(!curAudio) return;
+  const p=curAudio.duration?curAudio.currentTime/curAudio.duration:0;
+  document.getElementById('progFill').style.width=(p*100)+'%';
+  document.getElementById('progThumb').style.left=(p*100)+'%';
+  document.getElementById('tCur').textContent=fmt(curAudio.currentTime);
+  document.getElementById('tDur').textContent=fmt(curAudio.duration);
+}
+
+function togglePlay(){
+  if(curIdx<0){playTrack(0);return;}
+  if(!curAudio) return;
+  if(isPlaying){
+    curAudio.pause(); isPlaying=false;
+    document.getElementById('playBtn').innerHTML='&#9654;';
+    document.getElementById('npBars').classList.add('paused');
+  } else {
+    curAudio.play().then(()=>{
+      isPlaying=true;
+      document.getElementById('playBtn').innerHTML='&#9646;&#9646;';
+      document.getElementById('npBars').classList.remove('paused');
+    }).catch(e=>console.warn(e));
+  }
+}
+
+function prevTrack(){playTrack(curIdx>0?curIdx-1:TRACKS.length-1);}
+function nextTrack(){playTrack((curIdx+1)%TRACKS.length);}
+function setVol(v){if(curAudio) curAudio.volume=parseFloat(v);}
+function seekTo(e){
+  if(!curAudio||!curAudio.duration) return;
+  const r=e.currentTarget.getBoundingClientRect();
+  curAudio.currentTime=((e.clientX-r.left)/r.width)*curAudio.duration;
+}
+
+buildTrackList();
+
+// ═══════════════════════════════════════════════════════════════
+//                    SEASONAL THEME SYSTEM                      
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════
+//                    KURONI SEASONAL THEME SYSTEM
+// ═══════════════════════════════════════════════════════════════
+
+const THEMES = {
+  default: {
+    name: 'Default',
+    colors: {
+      primary: '#e8850a',
+      secondary: '#f5a623',
+      bg: '#000000',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'dots',
+      color: 'rgba(232,133,10,',
+      count: 50
+    },
+    cursor: 'default'
+  },
+  
+  spring: {
+    name: 'Spring 🌸',
+    colors: {
+      primary: '#ff6b9d',
+      secondary: '#ffc2d4',
+      bg: 'linear-gradient(180deg, #0a0a0a 0%, #1a0a0f 50%, #2a1520 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'sakura',
+      color: 'rgba(255,182,193,',
+      count: 30
+    },
+    cursor: 'sakura',
+    physics: true
+  },
+  
+  summer: {
+    name: 'Summer ☀️',
+    colors: {
+      primary: '#00d4aa',
+      secondary: '#7ef9cc',
+      bg: 'linear-gradient(180deg, #001a33 0%, #003d5c 50%, #006d7c 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'bubbles',
+      color: 'rgba(126,249,204,',
+      count: 25
+    },
+    cursor: 'ladybug',
+    physics: false
+  },
+  
+  autumn: {
+    name: 'Autumn 🍂',
+    colors: {
+      primary: '#d4450c',
+      secondary: '#f4a460',
+      bg: 'linear-gradient(180deg, #1a0f0a 0%, #2a1810 50%, #3d2515 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'leaves',
+      color: 'rgba(212,69,12,',
+      count: 35
+    },
+    cursor: 'leaf',
+    physics: true
+  },
+  
+  winter: {
+    name: 'Winter ❄️',
+    colors: {
+      primary: '#00bfff',
+      secondary: '#87ceeb',
+      bg: 'linear-gradient(180deg, #0a0f1a 0%, #1a2535 50%, #2a3a50 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'snow',
+      color: 'rgba(255,255,255,',
+      count: 60
+    },
+    cursor: 'snowflake',
+    physics: true
+  }
+};
+
+class ThemeSystem {
+  constructor() {
+    this.currentTheme = localStorage.getItem('kuroni_theme') || 'default';
+    this.particles = [];
+    this.canvas = null;
+    this.ctx = null;
+    this.animationId = null;
+    this.mouseX = 0;
+    this.mouseY = 0;
+    this.mouseVelX = 0;
+    this.mouseVelY = 0;
+    this.lastMouseX = 0;
+    this.lastMouseY = 0;
+  }
+
+  init() {
+    this.applyTheme(this.currentTheme);
+    this.setupCanvas();
+    this.setupThemeSwitcher();
+    this.startAnimation();
+    
+    // Track mouse for physics
+    document.addEventListener('mousemove', (e) => {
+      this.mouseVelX = e.clientX - this.lastMouseX;
+      this.mouseVelY = e.clientY - this.lastMouseY;
+      this.mouseX = e.clientX;
+      this.mouseY = e.clientY;
+      this.lastMouseX = e.clientX;
+      this.lastMouseY = e.clientY;
+    });
+  }
+
+  applyTheme(themeName) {
+    const theme = THEMES[themeName];
+    if (!theme) return;
+    
+    this.currentTheme = themeName;
+    localStorage.setItem('kuroni_theme', themeName);
+    
+    // Apply colors
+    const root = document.documentElement;
+    root.style.setProperty('--orange', theme.colors.primary);
+    root.style.setProperty('--orange2', theme.colors.secondary);
+    
+    // Apply background
+    if (theme.colors.bg.startsWith('linear-gradient')) {
+      document.body.style.background = theme.colors.bg;
+    } else {
+      document.body.style.background = theme.colors.bg;
+    }
+    
+    // Apply custom cursor
+    this.applyCursor(theme.cursor);
+    
+    // Recreate particles
+    this.createParticles(theme);
+  }
+
+  applyCursor(cursorType) {
+    const cursorEl = document.getElementById('cur');
+    const ringEl = document.getElementById('curRing');
+    
+    if (!cursorEl || !ringEl) return;
+    
+    // Reset
+    cursorEl.style.background = '';
+    cursorEl.style.backgroundImage = '';
+    cursorEl.style.borderRadius = '';
+    cursorEl.className = 'cur';
+    
+    switch(cursorType) {
+      case 'sakura':
+        cursorEl.innerHTML = '🌸';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(255,182,193,0.5)';
+        break;
+        
+      case 'ladybug':
+        cursorEl.innerHTML = '🐞';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(126,249,204,0.5)';
+        break;
+        
+      case 'leaf':
+        cursorEl.innerHTML = '🍁';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(212,69,12,0.5)';
+        break;
+        
+      case 'snowflake':
+        cursorEl.innerHTML = '❄️';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(135,206,235,0.5)';
+        break;
+        
+      default:
+        cursorEl.innerHTML = '';
+        cursorEl.style.background = '#fff';
+        cursorEl.style.width = '11px';
+        cursorEl.style.height = '11px';
+        cursorEl.style.borderRadius = '50%';
+        ringEl.style.borderColor = 'rgba(255,255,255,0.35)';
+    }
+  }
+
+  setupCanvas() {
+    // Find existing particle canvas or create one
+    this.canvas = document.getElementById('pcv');
+    if (!this.canvas) {
+      // Create if doesn't exist
+      this.canvas = document.createElement('canvas');
+      this.canvas.id = 'pcv';
+      this.canvas.style.position = 'fixed';
+      this.canvas.style.top = '0';
+      this.canvas.style.left = '0';
+      this.canvas.style.width = '100%';
+      this.canvas.style.height = '100%';
+      this.canvas.style.pointerEvents = 'none';
+      this.canvas.style.zIndex = '1';
+      document.body.insertBefore(this.canvas, document.body.firstChild);
+    }
+    
+    this.ctx = this.canvas.getContext('2d');
+    this.resizeCanvas();
+    window.addEventListener('resize', () => this.resizeCanvas());
+  }
+
+  resizeCanvas() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  }
+
+  createParticles(theme) {
+    this.particles = [];
+    const config = theme.particles;
+    
+    for (let i = 0; i < config.count; i++) {
+      this.particles.push(this.createParticle(config.type, config.color));
+    }
+  }
+
+  createParticle(type, baseColor) {
+    const p = {
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: Math.random() * 0.5 + 0.2,
+      size: Math.random() * 4 + 2,
+      opacity: Math.random() * 0.4 + 0.2,
+      rotation: Math.random() * Math.PI * 2,
+      rotationSpeed: (Math.random() - 0.5) * 0.05,
+      type: type,
+      baseColor: baseColor,
+      // Physics properties
+      mass: 1,
+      affected: false,
+      affectedTime: 0
+    };
+    
+    // Type-specific properties
+    switch(type) {
+      case 'sakura':
+        p.size = Math.random() * 8 + 6;
+        p.vy = Math.random() * 0.3 + 0.1;
+        p.vx = Math.sin(Date.now() * 0.001 + p.x) * 0.3;
+        p.swayPhase = Math.random() * Math.PI * 2;
+        break;
+        
+      case 'leaves':
+        p.size = Math.random() * 10 + 8;
+        p.vy = Math.random() * 0.4 + 0.2;
+        p.rotationSpeed = (Math.random() - 0.5) * 0.1;
+        p.swayPhase = Math.random() * Math.PI * 2;
+        break;
+        
+      case 'snow':
+        p.size = Math.random() * 3 + 2;
+        p.vy = Math.random() * 0.5 + 0.1;
+        p.vx = Math.sin(Date.now() * 0.001 + p.x) * 0.2;
+        break;
+        
+      case 'bubbles':
+        p.size = Math.random() * 15 + 8;
+        p.vy = -Math.random() * 0.3 - 0.1; // Float up
+        p.vx = (Math.random() - 0.5) * 0.2;
+        break;
+        
+      default: // dots
+        p.size = Math.random() * 1.5 + 0.4;
+        p.vx = (Math.random() - 0.5) * 0.2;
+        p.vy = (Math.random() - 0.5) * 0.2;
+    }
+    
+    return p;
+  }
+
+  updateParticle(p) {
+    const theme = THEMES[this.currentTheme];
+    const physics = theme.physics && (p.type === 'sakura' || p.type === 'leaves');
+    
+    // Check cursor interaction
+    if (physics) {
+      const dx = p.x - this.mouseX;
+      const dy = p.y - this.mouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const interactionRadius = 80;
+      
+      if (dist < interactionRadius && (Math.abs(this.mouseVelX) > 2 || Math.abs(this.mouseVelY) > 2)) {
+        // Apply force based on cursor velocity
+        const force = (interactionRadius - dist) / interactionRadius;
+        const angle = Math.atan2(dy, dx);
+        const speed = Math.sqrt(this.mouseVelX * this.mouseVelX + this.mouseVelY * this.mouseVelY);
+        
+        p.vx += Math.cos(angle) * speed * force * 0.3;
+        p.vy += Math.sin(angle) * speed * force * 0.3;
+        p.rotationSpeed += (Math.random() - 0.5) * 0.3;
+        p.affected = true;
+        p.affectedTime = Date.now();
+      }
+      
+      // Decay velocity over time
+      if (p.affected && Date.now() - p.affectedTime > 100) {
+        p.vx *= 0.95;
+        p.vy *= 0.95;
+        p.rotationSpeed *= 0.95;
+        
+        if (Math.abs(p.vx) < 0.1 && Math.abs(p.vy) < 0.1) {
+          p.affected = false;
+        }
+      }
+      
+      // Restore natural falling if not affected
+      if (!p.affected) {
+        if (p.type === 'sakura') {
+          p.vy += (0.2 - p.vy) * 0.01;
+          p.vx = Math.sin(Date.now() * 0.001 + p.swayPhase) * 0.3;
+        } else if (p.type === 'leaves') {
+          p.vy += (0.3 - p.vy) * 0.01;
+          p.vx = Math.sin(Date.now() * 0.0015 + p.swayPhase) * 0.4;
+        }
+      }
+    }
+    
+    // Standard sway for non-physics particles
+    if (p.type === 'snow' && !physics) {
+      p.vx = Math.sin(Date.now() * 0.001 + p.x * 0.01) * 0.3;
+    }
+    
+    // Update position
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rotation += p.rotationSpeed;
+    
+    // Wrap around edges
+    if (p.x < -50) p.x = window.innerWidth + 50;
+    if (p.x > window.innerWidth + 50) p.x = -50;
+    if (p.y > window.innerHeight + 50) {
+      p.y = -50;
+      p.x = Math.random() * window.innerWidth;
+    }
+    if (p.y < -50 && p.vy < 0) { // For bubbles
+      p.y = window.innerHeight + 50;
+    }
+  }
+
+  drawParticle(p) {
+    this.ctx.save();
+    this.ctx.translate(p.x, p.y);
+    this.ctx.rotate(p.rotation);
+    this.ctx.globalAlpha = p.opacity;
+    
+    switch(p.type) {
+      case 'sakura':
+        this.drawSakuraPetal(p);
+        break;
+      case 'leaves':
+        this.drawMapleLeaf(p);
+        break;
+      case 'snow':
+        this.drawSnowflake(p);
+        break;
+      case 'bubbles':
+        this.drawBubble(p);
+        break;
+      default:
+        this.ctx.beginPath();
+        this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        this.ctx.fillStyle = p.baseColor + p.opacity + ')';
+        this.ctx.fill();
+    }
+    
+    this.ctx.restore();
+  }
+
+  drawSakuraPetal(p) {
+    const size = p.size;
+    this.ctx.fillStyle = p.baseColor + p.opacity + ')';
+    
+    // Five petals
+    for (let i = 0; i < 5; i++) {
+      this.ctx.save();
+      this.ctx.rotate((Math.PI * 2 / 5) * i);
+      this.ctx.beginPath();
+      this.ctx.ellipse(size * 0.4, 0, size * 0.5, size * 0.3, 0, 0, Math.PI * 2);
+      this.ctx.fill();
+      this.ctx.restore();
+    }
+    
+    // Center
+    this.ctx.fillStyle = 'rgba(255,220,230,' + (p.opacity * 0.8) + ')';
+    this.ctx.beginPath();
+    this.ctx.arc(0, 0, size * 0.2, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
+  drawMapleLeaf(p) {
+    const size = p.size;
+    const colors = ['rgba(212,69,12,', 'rgba(255,140,0,', 'rgba(184,34,11,'];
+    this.ctx.fillStyle = colors[Math.floor(p.x * 3 / window.innerWidth)] + p.opacity + ')';
+    
+    this.ctx.beginPath();
+    // Simple maple leaf shape
+    this.ctx.moveTo(0, -size);
+    this.ctx.quadraticCurveTo(size * 0.6, -size * 0.3, size * 0.8, 0);
+    this.ctx.quadraticCurveTo(size * 0.4, size * 0.3, 0, size * 0.8);
+    this.ctx.quadraticCurveTo(-size * 0.4, size * 0.3, -size * 0.8, 0);
+    this.ctx.quadraticCurveTo(-size * 0.6, -size * 0.3, 0, -size);
+    this.ctx.fill();
+    
+    // Stem
+    this.ctx.strokeStyle = 'rgba(139,69,19,' + p.opacity + ')';
+    this.ctx.lineWidth = size * 0.1;
+    this.ctx.beginPath();
+    this.ctx.moveTo(0, size * 0.8);
+    this.ctx.lineTo(0, size * 1.2);
+    this.ctx.stroke();
+  }
+
+  drawSnowflake(p) {
+    const size = p.size;
+    this.ctx.strokeStyle = p.baseColor + p.opacity + ')';
+    this.ctx.lineWidth = 1;
+    
+    for (let i = 0; i < 6; i++) {
+      this.ctx.save();
+      this.ctx.rotate((Math.PI / 3) * i);
+      this.ctx.beginPath();
+      this.ctx.moveTo(0, 0);
+      this.ctx.lineTo(0, -size);
+      this.ctx.moveTo(0, -size * 0.5);
+      this.ctx.lineTo(-size * 0.2, -size * 0.7);
+      this.ctx.moveTo(0, -size * 0.5);
+      this.ctx.lineTo(size * 0.2, -size * 0.7);
+      this.ctx.stroke();
+      this.ctx.restore();
+    }
+  }
+
+  drawBubble(p) {
+    const gradient = this.ctx.createRadialGradient(-p.size * 0.3, -p.size * 0.3, 0, 0, 0, p.size);
+    gradient.addColorStop(0, 'rgba(255,255,255,0.8)');
+    gradient.addColorStop(0.5, p.baseColor + (p.opacity * 0.5) + ')');
+    gradient.addColorStop(1, p.baseColor + (p.opacity * 0.2) + ')');
+    
+    this.ctx.beginPath();
+    this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+    this.ctx.fillStyle = gradient;
+    this.ctx.fill();
+    
+    // Highlight
+    this.ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    this.ctx.beginPath();
+    this.ctx.arc(-p.size * 0.3, -p.size * 0.3, p.size * 0.3, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
+  startAnimation() {
+    const animate = () => {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      
+      this.particles.forEach(p => {
+        this.updateParticle(p);
+        this.drawParticle(p);
+      });
+      
+      this.animationId = requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  setupThemeSwitcher() {
+    // Create theme switcher UI if it doesn't exist
+    if (document.getElementById('theme-switcher')) return;
+    
+    const switcher = document.createElement('div');
+    switcher.id = 'theme-switcher';
+    switcher.innerHTML = `
+      <button class="theme-toggle" id="themeToggle" title="Change Theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="theme-menu" id="themeMenu">
+        <div class="theme-option" data-theme="default">Default 🎨</div>
+        <div class="theme-option" data-theme="spring">Spring 🌸</div>
+        <div class="theme-option" data-theme="summer">Summer ☀️</div>
+        <div class="theme-option" data-theme="autumn">Autumn 🍂</div>
+        <div class="theme-option" data-theme="winter">Winter ❄️</div>
+      </div>
+    `;
+    
+    // Add styles
+    const style = document.createElement('style');
+    style.textContent = `
+      #theme-switcher{position:fixed;bottom:2rem;right:2rem;z-index:9998;}
+      .theme-toggle{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.08);
+        backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);cursor:pointer;
+        display:flex;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+      .theme-toggle:hover{background:rgba(255,255,255,.15);transform:scale(1.1);}
+      .theme-toggle svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.3));}
+      .theme-menu{position:absolute;bottom:60px;right:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);
+        border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.5rem;min-width:150px;
+        opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+      .theme-menu.active{opacity:1;pointer-events:all;transform:translateY(0);}
+      .theme-option{padding:.7rem 1rem;cursor:pointer;border-radius:8px;transition:background .2s;
+        font-size:.9rem;color:#fff;white-space:nowrap;}
+      .theme-option:hover{background:rgba(255,255,255,.1);}
+      .theme-option.active{background:rgba(255,255,255,.15);font-weight:600;}
+      @media(max-width:768px){
+        #theme-switcher{bottom:1rem;right:1rem;}
+        .theme-toggle{width:44px;height:44px;}
+      }
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(switcher);
+    
+    // Event listeners
+    const toggle = document.getElementById('themeToggle');
+    const menu = document.getElementById('themeMenu');
+    
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) {
+        menu.classList.remove('active');
+      }
+    });
+    
+    // Theme selection
+    document.querySelectorAll('.theme-option').forEach(option => {
+      if (option.dataset.theme === this.currentTheme) {
+        option.classList.add('active');
+      }
+      
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+        option.classList.add('active');
+        this.applyTheme(option.dataset.theme);
+        menu.classList.remove('active');
+      });
+    });
+  }
+
+  destroy() {
+    if (this.animationId) {
+      cancelAnimationFrame(this.animationId);
+    }
+  }
+}
+
+// Auto-initialize
+let themeSystem;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    themeSystem = new ThemeSystem();
+    themeSystem.init();
+  });
+} else {
+  themeSystem = new ThemeSystem();
+  themeSystem.init();
+}
+
+</script>
+</body>
+</html>

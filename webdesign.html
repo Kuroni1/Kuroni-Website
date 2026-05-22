@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Design — KURONI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--black:#000;--white:#fff;--gray:#a1a1a6;--border:rgba(255,255,255,.07);--orange:#e8850a;--orange2:#f5a623;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:#000;color:#fff;overflow-x:hidden;}
+
+.cur{width:11px;height:11px;background:#fff;border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+#sb{position:fixed;top:0;left:0;height:2px;z-index:9999;background:linear-gradient(90deg,var(--orange),var(--orange2),#fff);width:0%;}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:.85rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.85);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);animation:slideDown .7s ease-out;}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+
+
+
+
+
+.nav-links a:hover{color:#fff;}
+.nav-links a.active{color:#fff;}
+
+
+@media(max-width:768px){}
+
+/* MOBILE NAV */
+
+
+
+
+
+}
+
+
+
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+#pcv{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:900px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.2rem;border-radius:30px;background:rgba(232,133,10,.1);border:1px solid rgba(232,133,10,.3);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);margin-bottom:2rem;animation:fu .9s ease-out .2s both;}
+.hero h1{font-size:clamp(3.5rem,12vw,8rem);font-weight:800;letter-spacing:-.05em;background:linear-gradient(135deg,#fff 0%,#ccc 55%,var(--orange) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:.95;animation:fu .9s ease-out .3s both;}
+.hero-sub{font-size:1.1rem;color:var(--gray);margin:.8rem 0 2.5rem;animation:fu .9s ease-out .45s both;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fu .9s ease-out .6s both;}
+.btn-p{padding:.95rem 2.2rem;background:#fff;color:#000;border-radius:30px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .4s cubic-bezier(.4,0,.2,1);border:2px solid #fff;}
+.btn-p:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-5px);box-shadow:0 14px 40px rgba(232,133,10,.4);}
+.btn-s{padding:.95rem 2.2rem;background:transparent;color:#fff;border-radius:30px;font-weight:500;text-decoration:none;font-size:.95rem;border:1px solid var(--border);transition:all .4s;}
+.btn-s:hover{background:rgba(255,255,255,.08);transform:translateY(-5px);}
+@keyframes fu{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.18);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;animation:fu 1s ease-out 1s both;}
+.sa{width:20px;height:20px;border-right:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);transform:rotate(45deg);animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+
+/* SECTIONS */
+.sec{max-width:1200px;margin:0 auto;padding:7rem 2rem;}
+.sec-alt{background:rgba(255,255,255,.014);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.sec-title{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.5rem;}
+.sec-sub{color:rgba(255,255,255,.38);font-size:.92rem;margin-bottom:3.5rem;max-width:600px;}
+
+/* FEATURE GRID */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:5rem;}
+.feat-card{padding:1.8rem;border-radius:22px;background:rgba(255,255,255,.02);border:1px solid var(--border);transition:all .45s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;transform-style:preserve-3d;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .4s;}
+.feat-card:hover::before{opacity:1;}
+.feat-card:hover{background:rgba(255,255,255,.055);transform:translateY(-10px) rotateX(4deg) rotateY(-2deg) scale(1.02);box-shadow:0 25px 60px rgba(0,0,0,.5);}
+.feat-icon{font-size:2rem;margin-bottom:1rem;display:block;animation:flt 5s ease-in-out infinite;}
+.feat-card:nth-child(2) .feat-icon{animation-delay:.8s}.feat-card:nth-child(3) .feat-icon{animation-delay:1.6s}.feat-card:nth-child(4) .feat-icon{animation-delay:2.4s}.feat-card:nth-child(5) .feat-icon{animation-delay:3.2s}.feat-card:nth-child(6) .feat-icon{animation-delay:4s}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.feat-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;}
+.feat-card p{color:rgba(255,255,255,.42);font-size:.85rem;line-height:1.7;}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-bottom:5rem;}
+.proc-card{padding:1.5rem;border-radius:18px;background:rgba(255,255,255,.02);border:1px solid var(--border);transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.proc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--orange2));opacity:0;transition:opacity .4s;}
+.proc-card:hover::after{opacity:1;}
+.proc-card:hover{background:rgba(255,255,255,.055);transform:translateY(-8px) scale(1.03);box-shadow:0 20px 50px rgba(0,0,0,.45);}
+.proc-step{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,133,10,.7);margin-bottom:.8rem;}
+.proc-icon{font-size:1.5rem;margin-bottom:.8rem;}
+.proc-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem;}
+.proc-desc{color:rgba(255,255,255,.38);font-size:.8rem;line-height:1.6;}
+
+/* FORM SPLIT */
+.form-split{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start;}
+@media(max-width:768px){.form-split{grid-template-columns:1fr;gap:2rem;}}
+.form-wrap label{display:block;font-size:.8rem;color:rgba(255,255,255,.45);margin-bottom:.4rem;}
+.form-wrap input,.form-wrap select,.form-wrap textarea{width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;color:#fff;font-size:.92rem;font-family:inherit;transition:all .3s;margin-bottom:1.2rem;}
+.form-wrap input:focus,.form-wrap select,.form-wrap textarea:focus{outline:none;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07);}
+.form-wrap select{cursor:pointer;appearance:none;}
+.form-wrap textarea{min-height:120px;resize:vertical;}
+.btn-submit{width:100%;padding:1rem;background:#fff;color:#000;border:none;border-radius:30px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .35s;margin-top:.3rem;}
+.btn-submit:hover{background:var(--orange);box-shadow:0 10px 35px rgba(232,133,10,.45);transform:translateY(-3px);}
+
+.why-panel{padding:2rem;border-radius:24px;background:rgba(255,255,255,.02);border:1px solid var(--border);}
+.why-item{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1.4rem;}
+.why-dot{font-size:1rem;flex-shrink:0;margin-top:.1rem;color:var(--orange2);}
+.why-title{font-weight:600;font-size:.93rem;margin-bottom:.2rem;}
+.why-desc{color:rgba(255,255,255,.38);font-size:.82rem;line-height:1.65;}
+
+/* PORTFOLIO STRIP (tilt cards) */
+.port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:5rem;}
+.port-card{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--border);min-height:200px;cursor:pointer;transition:all .45s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;}
+.port-card:hover{transform:translateY(-12px) rotateY(-4deg) scale(1.03);box-shadow:0 30px 70px rgba(0,0,0,.65);}
+.port-bg{position:absolute;inset:0;transition:transform .6s ease;}
+.port-card:hover .port-bg{transform:scale(1.08);}
+.port-grad{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.3) 100%);}
+.port-content{position:relative;z-index:2;padding:1.8rem;}
+.port-tag{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.5rem;}
+.port-name{font-size:1.2rem;font-weight:700;margin-bottom:.3rem;}
+.port-desc{color:rgba(255,255,255,.45);font-size:.82rem;}
+
+/* SOCIAL */
+.social-bar{border-top:1px solid var(--border);padding:2.5rem 2rem 2rem;text-align:center;}
+.social-bar-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+.social-lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);}
+.social-links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.sc{display:flex;align-items:center;gap:.75rem;padding:.8rem 1.5rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-decoration:none;color:#fff;font-weight:500;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;border-radius:inherit;}
+.sc:hover{transform:translateY(-7px) scale(1.04);}
+.sc:hover::before{opacity:1;}
+.sc-yt::before{background:linear-gradient(135deg,rgba(255,0,0,.15),transparent);}
+.sc-yt:hover{box-shadow:0 12px 40px rgba(255,0,0,.2);border-color:rgba(255,0,0,.3);}
+.sc-tt::before{background:linear-gradient(135deg,rgba(0,242,234,.08),rgba(238,29,82,.08));}
+.sc-tt:hover{box-shadow:0 12px 40px rgba(0,200,200,.15);border-color:rgba(0,200,200,.25);}
+.sc-ig::before{background:linear-gradient(135deg,rgba(255,100,50,.1),rgba(200,50,200,.1));}
+.sc-ig:hover{box-shadow:0 12px 40px rgba(200,80,50,.2);border-color:rgba(200,80,150,.3);}
+.si{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex-shrink:0;}
+.sname{display:block;font-size:.9rem;font-weight:600;position:relative;z-index:1;}
+.shandle{display:block;font-size:.7rem;color:var(--gray);position:relative;z-index:1;}
+
+/* FOOTER */
+footer{max-width:1100px;margin:0 auto;padding:4rem 2rem 2rem;border-top:1px solid var(--border);}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:3rem;margin-bottom:3rem;}
+.ft-logo p{color:var(--gray);font-size:.88rem;line-height:1.7;margin-top:.8rem;}
+.fc h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin-bottom:1.2rem;font-weight:600;}
+.fc ul{list-style:none;}
+.fc li{margin-bottom:.7rem;}
+.fc a{color:#fff;text-decoration:none;font-size:.88rem;transition:all .2s;display:inline-block;}
+.fc a:hover{color:var(--orange);transform:translateX(4px);}
+.fb{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem;}
+.fb p,.fb a{color:var(--gray);font-size:.8rem;text-decoration:none;}
+.fb a{margin-left:1.5rem;transition:color .2s;}
+.fb a:hover{color:#fff;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.4,0,.2,1);}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.25s}.rv-d3{transition-delay:.38s}
+
+/* ═══════════════════════════════
+   SHARED HEADER & NAV — all pages
+═══════════════════════════════ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:.85rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.85);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);animation:slideDown .7s ease-out;}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo-wrap{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
+.logo-img{width:40px;height:40px;border-radius:10px;object-fit:cover;}
+.logo-text{font-size:1.1rem;font-weight:800;color:#fff;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .25s;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:#fff;}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--orange,#e8850a),var(--orange2,#f5a623));}
+.menu-icon{cursor:pointer;display:none;padding:.3rem;}
+@media(max-width:768px){.nav-links{display:none!important;}.menu-icon{display:block;}}
+.mob-nav{position:fixed;top:0;left:-100%;width:82%;max-width:380px;height:100vh;background:rgba(0,0,0,.98);backdrop-filter:blur(20px);z-index:1001;padding:5.5rem 2rem 2rem;transition:left .4s cubic-bezier(.4,0,.2,1);}
+.mob-nav.active{left:0;}
+.mob-nav a{display:block;color:#fff;text-decoration:none;font-size:1.6rem;font-weight:600;margin-bottom:1.5rem;opacity:0;transform:translateX(-20px);}
+.mob-nav.active a{animation:mobIn .45s ease-out forwards;}
+.mob-nav.active a:nth-child(2){animation-delay:.07s}.mob-nav.active a:nth-child(3){animation-delay:.14s}
+.mob-nav.active a:nth-child(4){animation-delay:.21s}.mob-nav.active a:nth-child(5){animation-delay:.28s}
+.mob-nav.active a:nth-child(6){animation-delay:.35s}.mob-nav.active a:nth-child(7){animation-delay:.42s}
+@keyframes mobIn{to{opacity:1;transform:translateX(0)}}
+.mob-nav a:hover{color:rgba(255,255,255,.6);}
+.close-mob{position:absolute;top:1.4rem;right:1.8rem;font-size:2.2rem;cursor:pointer;background:none;border:none;color:#fff;transition:transform .3s;line-height:1;}
+.close-mob:hover{transform:rotate(90deg);}
+.mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;opacity:0;pointer-events:none;transition:opacity .4s;}
+.mob-overlay.active{opacity:1;pointer-events:all;}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+<div id="sb"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="menu-icon" onclick="openMob()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </div>
+  <a href="index.html" class="logo-wrap">
+    <img src="kuroni_logo_new.png" alt="KURONI" class="logo-img">
+    <span class="logo-text">KURONI</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="webdesign.html" class="active">Web Design</a>
+    <a href="reminder-clip.html">Reminder Clip</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+<nav class="mob-nav" id="mobNav">
+  <button class="close-mob" onclick="closeMob()">×</button>
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="games.html" onclick="closeMob()">Games</a>
+  <a href="webdesign.html" onclick="closeMob()">Web Design</a>
+  <a href="reminder-clip.html" onclick="closeMob()">Reminder Clip</a>
+  <a href="about.html" onclick="closeMob()">About</a>
+  <a href="contact.html" onclick="closeMob()">Contact</a>
+</nav>
+</header>
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="pcv"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">◆ KURONI Web Services</div>
+    <h1>We Build<br>Websites<br>That Convert.</h1>
+    <p class="hero-sub">Premium, tailor-made web experiences. From design to deployment.</p>
+    <div class="hero-btns">
+      <a href="#apply" class="btn-p">Apply for a Website →</a>
+      <a href="#services" class="btn-s">See Our Work</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="sa"></div></div>
+</section>
+
+<!-- FEATURES -->
+<div id="services" class="sec-alt">
+<div class="sec" style="padding-top:5rem;padding-bottom:5rem;">
+  <div style="display:inline-block;padding:.4rem 1rem;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:1.5rem;" class="rv">What We Do</div>
+  <h2 class="sec-title rv">Every pixel. Every line.<br>Built for your business.</h2>
+  <p class="sec-sub rv rv-d1">No templates. No shortcuts. Custom-coded, high-performance websites that actually grow your business.</p>
+  <div class="feat-grid">
+    <div class="feat-card rv" style="--c:rgba(232,133,10,.6);">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0;transition:opacity .4s;"></div>
+      <span class="feat-icon">🎨</span>
+      <h3>Custom Design</h3>
+      <p>Every pixel crafted for your brand. Tailored identity systems that resonate with your audience and no one else's.</p>
+    </div>
+    <div class="feat-card rv rv-d1">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0;transition:opacity .4s;"></div>
+      <span class="feat-icon">⚡</span>
+      <h3>Modern Development</h3>
+      <p>Cutting-edge tech stack for maximum speed, performance, and long-term scalability. Scores that matter.</p>
+    </div>
+    <div class="feat-card rv rv-d2">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0;transition:opacity .4s;"></div>
+      <span class="feat-icon">🌍</span>
+      <h3>Global Reach</h3>
+      <p>Multilingual architecture and culturally adapted UX to connect with international audiences from day one.</p>
+    </div>
+    <div class="feat-card rv">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0;transition:opacity .4s;"></div>
+      <span class="feat-icon">📈</span>
+      <h3>Conversion Focused</h3>
+      <p>User flows, CTAs, and layouts engineered to turn visitors into customers through intentional design decisions.</p>
+    </div>
+    <div class="feat-card rv rv-d1">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0;transition:opacity .4s;"></div>
+      <span class="feat-icon">📱</span>
+      <h3>Fully Responsive</h3>
+      <p>Pixel-perfect on every device. Desktop, tablet, and mobile — without compromise or degradation.</p>
+    </div>
+    <div class="feat-card rv rv-d2">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0;transition:opacity .4s;"></div>
+      <span class="feat-icon">🔒</span>
+      <h3>Secure &amp; Maintained</h3>
+      <p>HTTPS, secure auth, and ongoing support. Your site stays fast, safe, and ahead of the curve.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WHAT WE MAKE (portfolio-style cards) -->
+<div class="sec">
+  <h2 class="sec-title rv">What We Build</h2>
+  <p class="sec-sub rv rv-d1">Landing pages to full-scale platforms — we handle any scope.</p>
+  <div class="port-grid">
+    <div class="port-card rv" style="min-height:220px;">
+      <div class="port-bg" style="background:linear-gradient(135deg,#030a1a,#061a3a);"></div>
+      <div class="port-grad"></div>
+      <div class="port-content">
+        <div class="port-tag">Service</div>
+        <div class="port-name">Landing Pages</div>
+        <div class="port-desc">High-converting single pages for launches, products, and campaigns.</div>
+      </div>
+    </div>
+    <div class="port-card rv rv-d1" style="min-height:220px;">
+      <div class="port-bg" style="background:linear-gradient(135deg,#0a0310,#1a0630);"></div>
+      <div class="port-grad"></div>
+      <div class="port-content">
+        <div class="port-tag">Service</div>
+        <div class="port-name">Business Websites</div>
+        <div class="port-desc">Multi-page corporate sites with CMS, contact flows, and SEO structure.</div>
+      </div>
+    </div>
+    <div class="port-card rv rv-d2" style="min-height:220px;">
+      <div class="port-bg" style="background:linear-gradient(135deg,#0a0800,#1e1400);"></div>
+      <div class="port-grad"></div>
+      <div class="port-content">
+        <div class="port-tag">Service</div>
+        <div class="port-name">E-Commerce Stores</div>
+        <div class="port-desc">Product catalogues, checkout flows, and inventory systems that scale.</div>
+      </div>
+    </div>
+    <div class="port-card rv" style="min-height:220px;">
+      <div class="port-bg" style="background:linear-gradient(135deg,#001a0a,#003018);"></div>
+      <div class="port-grad"></div>
+      <div class="port-content">
+        <div class="port-tag">Service</div>
+        <div class="port-name">Web Applications</div>
+        <div class="port-desc">Dashboards, portals, and interactive tools built with modern frameworks.</div>
+      </div>
+    </div>
+    <div class="port-card rv rv-d1" style="min-height:220px;">
+      <div class="port-bg" style="background:linear-gradient(135deg,#1a0000,#300a0a);"></div>
+      <div class="port-grad"></div>
+      <div class="port-content">
+        <div class="port-tag">Service</div>
+        <div class="port-name">Brand Identity</div>
+        <div class="port-desc">Logo systems, color palettes, and design guidelines built for longevity.</div>
+      </div>
+    </div>
+    <div class="port-card rv rv-d2" style="min-height:220px;">
+      <div class="port-bg" style="background:linear-gradient(135deg,#0f0f0f,#1a1a1a);"></div>
+      <div class="port-grad"></div>
+      <div class="port-content">
+        <div class="port-tag">Service</div>
+        <div class="port-name">Redesigns</div>
+        <div class="port-desc">Bring your outdated website up to modern standards without losing your audience.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="sec-alt">
+<div class="sec" style="padding-top:5rem;padding-bottom:5rem;">
+  <h2 class="sec-title rv">Our Process</h2>
+  <p class="sec-sub rv rv-d1">Transparent. Structured. From first contact to final launch.</p>
+  <div class="process-grid">
+    <div class="proc-card rv"><div class="proc-step">Step 01</div><div class="proc-icon">💬</div><div class="proc-title">Discovery Call</div><div class="proc-desc">We understand your business, goals, and vision in a focused first session.</div></div>
+    <div class="proc-card rv rv-d1"><div class="proc-step">Step 02</div><div class="proc-icon">🖌️</div><div class="proc-title">Design Concept</div><div class="proc-desc">Custom mockups and design direction presented for your review and feedback.</div></div>
+    <div class="proc-card rv rv-d2"><div class="proc-step">Step 03</div><div class="proc-icon">🛠️</div><div class="proc-title">Development</div><div class="proc-desc">Full build with regular updates and client access to progress throughout.</div></div>
+    <div class="proc-card rv rv-d1"><div class="proc-step">Step 04</div><div class="proc-icon">✅</div><div class="proc-title">Review &amp; Launch</div><div class="proc-desc">Testing, revisions, then final deployment. You own every file and credential.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- APPLY FORM + WHY US -->
+<div id="apply" class="sec">
+  <h2 class="sec-title rv">Apply for a Website</h2>
+  <p class="sec-sub rv rv-d1">Fill out the form and we'll get back to you within 48 hours for an initial consultation.</p>
+
+  <div class="form-split">
+    <div class="form-wrap rv">
+      <label>Company Name *</label>
+      <input type="text" required placeholder="Your company name" id="f-company">
+      <label>Industry / Niche *</label>
+      <input type="text" required placeholder="e.g., Tech, Fashion, Restaurant" id="f-industry">
+      <label>Contact Email *</label>
+      <input type="email" required placeholder="you@example.com" id="f-email">
+      <label>Target Audience *</label>
+      <select required id="f-aud">
+        <option value="">Select audience type</option>
+        <option>Business (B2B)</option>
+        <option>Consumers (B2C)</option>
+        <option>Both</option>
+      </select>
+      <label>Estimated Budget</label>
+      <select id="f-budget">
+        <option value="">Select range</option>
+        <option>Under ¥100,000</option>
+        <option>¥100,000 – ¥300,000</option>
+        <option>¥300,000 – ¥600,000</option>
+        <option>¥600,000+</option>
+      </select>
+      <label>Project Details</label>
+      <textarea placeholder="Tell us about your project, goals, and requirements..." id="f-detail"></textarea>
+      <button class="btn-submit" onclick="handleSub()">Submit Application →</button>
+      <p id="form-msg" style="margin-top:1rem;font-size:.85rem;text-align:center;"></p>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="why-panel">
+        <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:1.5rem;">WHY KURONI</div>
+        <div class="why-item"><span class="why-dot">◆</span><div><div class="why-title">Built Different</div><div class="why-desc">No page builders, no templates. Every line of code is written for your project specifically.</div></div></div>
+        <div class="why-item"><span class="why-dot">◆</span><div><div class="why-title">Japan-Based, Global Quality</div><div class="why-desc">Grounded in Japanese design discipline — clean, functional, precise, and purposeful.</div></div></div>
+        <div class="why-item"><span class="why-dot">◆</span><div><div class="why-title">You Own Everything</div><div class="why-desc">All source code, assets, and hosting credentials delivered fully. No lock-in, ever.</div></div></div>
+        <div class="why-item"><span class="why-dot">◆</span><div><div class="why-title">Direct Communication</div><div class="why-desc">You speak directly with the builders. No account managers. No layers. No delays.</div></div></div>
+        <div class="why-item" style="margin-bottom:0;"><span class="why-dot">◆</span><div><div class="why-title">Fast Turnaround</div><div class="why-desc">Most projects delivered within 3–6 weeks depending on scope.</div></div></div>
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+          <div style="font-size:.72rem;color:rgba(255,255,255,.25);margin-bottom:.4rem;">CONTACT DIRECTLY</div>
+          <a href="/cdn-cgi/l/email-protection#620917100d0c0b11070e07011622050f030b0e4c010d0f" style="color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'"><span class="__cf_email__" data-cfemail="630816110c0d0a10060f06001723040e020a0f4d000c0e">[email&#160;protected]</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL BAR -->
+<div class="social-bar">
+  <div class="social-bar-inner">
+    <span class="social-lbl">Follow Us</span>
+    <div class="social-links">
+      <a href="#" target="_blank" class="sc sc-yt" id="ytL">
+        <div class="si" style="background:rgba(255,0,0,.12);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff3333"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.7 12 21.8 12 21.8s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1C23.8 8.5 23.5 6.2 23.5 6.2zM9.7 15.5V8.4l8 3.6-8 3.5z"/></svg></div>
+        <div><span class="sname">YouTube</span><span class="shandle" id="ytH">@KURONI</span></div>
+      </a>
+      <a href="#" target="_blank" class="sc sc-tt" id="ttL">
+        <div class="si" style="background:rgba(0,242,234,.08);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.13 8.13 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg></div>
+        <div><span class="sname">TikTok</span><span class="shandle" id="ttH">@KURONI</span></div>
+      </a>
+      <a href="#" target="_blank" class="sc sc-ig" id="igL">
+        <div class="si" style="background:rgba(200,100,50,.1);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8650a" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e8650a" stroke="none"/></svg></div>
+        <div><span class="sname">Instagram</span><span class="shandle" id="igH">@KURONI</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-logo">
+      <a href="index.html" class="logo-wrap"><img src="kuroni_logo_new.png" alt="KURONI" class="logo-img"><span class="logo-text">KURONI</span></a>
+      <p>黒鬼 — Black Demons. Premium digital products. Based in Japan.</p>
+    </div>
+    <div class="fc"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="games.html">Games</a></li><li><a href="webdesign.html">Web Design</a></li><li><a href="reminder-clip.html">Reminder Clip</a></li></ul></div>
+    <div class="fc"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="fc"><h4>Contact</h4><ul><li><a href="/cdn-cgi/l/email-protection#97fce2e5f8f9fee4f2fbf2f4e3d7f0faf6fefbb9f4f8fa"><span class="__cf_email__" data-cfemail="8ce7f9fee3e2e5ffe9e0e9eff8ccebe1ede5e0a2efe3e1">[email&#160;protected]</span></a></li></ul></div>
+  </div>
+  <div class="fb"><p>© 2024 KURONI. All rights reserved.</p><div><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),crn=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;crn.style.left=rx+'px';crn.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.feat-card,.proc-card,.port-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='17px';cur.style.height='17px';crn.style.width='48px';crn.style.height='48px';cur.style.background='var(--orange)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='11px';cur.style.height='11px';crn.style.width='34px';crn.style.height='34px';cur.style.background='#fff';});
+});
+
+// ── SCROLL BAR ──
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('sb').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+
+// ── MOBILE NAV ──
+function openMob(){document.getElementById('mobNav').classList.add('active');var o=document.getElementById('mobOverlay');if(o)o.classList.add('active');}
+function closeMob(){document.getElementById('mobNav').classList.remove('active');var o=document.getElementById('mobOverlay');if(o)o.classList.remove('active');}
+
+// ── PARTICLES ──
+// Particles handled by theme system
+
+// ── REVEAL ──
+document.querySelectorAll('.rv').forEach(el=>new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.06}).observe(el));
+
+// ── HOVER TOP LINES ──
+document.querySelectorAll('.feat-card').forEach(c=>{c.addEventListener('mouseenter',()=>{const line=c.querySelector('div:first-child');if(line)line.style.opacity='1';});c.addEventListener('mouseleave',()=>{const line=c.querySelector('div:first-child');if(line)line.style.opacity='0';});});
+
+// ── SOCIALS ──
+function loadSocials(){
+  try{var s=JSON.parse(localStorage.getItem('kuroni_socials')||'{}');
+  function hf(u){var m=u&&u.match(/@[\w.]+/);return m?m[0]:'@KURONI';}
+  if(s.yt){var el=document.getElementById('ytL');if(el)el.href=s.yt;el=document.getElementById('ytH');if(el)el.textContent=hf(s.yt);}
+  if(s.tt){var el=document.getElementById('ttL');if(el)el.href=s.tt;el=document.getElementById('ttH');if(el)el.textContent=hf(s.tt);}
+  if(s.ig){var el=document.getElementById('igL');if(el)el.href=s.ig;el=document.getElementById('igH');if(el)el.textContent=hf(s.ig);}
+  }catch(e){}
+}
+loadSocials();
+
+// ── FORM ──
+function handleSub(){
+  const c=document.getElementById('f-company').value,e=document.getElementById('f-email').value,m=document.getElementById('form-msg');
+  if(!c||!e){m.style.color='#ff6b6b';m.textContent='Please fill in all required fields.';return;}
+  m.style.color='#6bff9e';m.textContent='✓ Application submitted! We\'ll be in touch within 48 hours.';
+  ['f-company','f-industry','f-email','f-detail'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//                    SEASONAL THEME SYSTEM                      
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════
+//                    KURONI SEASONAL THEME SYSTEM
+// ═══════════════════════════════════════════════════════════════
+
+const THEMES = {
+  default: {
+    name: 'Default',
+    colors: {
+      primary: '#e8850a',
+      secondary: '#f5a623',
+      bg: '#000000',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'dots',
+      color: 'rgba(232,133,10,',
+      count: 50
+    },
+    cursor: 'default'
+  },
+  
+  spring: {
+    name: 'Spring 🌸',
+    colors: {
+      primary: '#ff6b9d',
+      secondary: '#ffc2d4',
+      bg: 'linear-gradient(180deg, #0a0a0a 0%, #1a0a0f 50%, #2a1520 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'sakura',
+      color: 'rgba(255,182,193,',
+      count: 30
+    },
+    cursor: 'sakura',
+    physics: true
+  },
+  
+  summer: {
+    name: 'Summer ☀️',
+    colors: {
+      primary: '#00d4aa',
+      secondary: '#7ef9cc',
+      bg: 'linear-gradient(180deg, #001a33 0%, #003d5c 50%, #006d7c 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'bubbles',
+      color: 'rgba(126,249,204,',
+      count: 25
+    },
+    cursor: 'ladybug',
+    physics: false
+  },
+  
+  autumn: {
+    name: 'Autumn 🍂',
+    colors: {
+      primary: '#d4450c',
+      secondary: '#f4a460',
+      bg: 'linear-gradient(180deg, #1a0f0a 0%, #2a1810 50%, #3d2515 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'leaves',
+      color: 'rgba(212,69,12,',
+      count: 35
+    },
+    cursor: 'leaf',
+    physics: true
+  },
+  
+  winter: {
+    name: 'Winter ❄️',
+    colors: {
+      primary: '#00bfff',
+      secondary: '#87ceeb',
+      bg: 'linear-gradient(180deg, #0a0f1a 0%, #1a2535 50%, #2a3a50 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'snow',
+      color: 'rgba(255,255,255,',
+      count: 60
+    },
+    cursor: 'snowflake',
+    physics: true
+  }
+};
+
+class ThemeSystem {
+  constructor() {
+    this.currentTheme = localStorage.getItem('kuroni_theme') || 'default';
+    this.particles = [];
+    this.canvas = null;
+    this.ctx = null;
+    this.animationId = null;
+    this.mouseX = 0;
+    this.mouseY = 0;
+    this.mouseVelX = 0;
+    this.mouseVelY = 0;
+    this.lastMouseX = 0;
+    this.lastMouseY = 0;
+  }
+
+  init() {
+    this.applyTheme(this.currentTheme);
+    this.setupCanvas();
+    this.setupThemeSwitcher();
+    this.startAnimation();
+    
+    // Track mouse for physics
+    document.addEventListener('mousemove', (e) => {
+      this.mouseVelX = e.clientX - this.lastMouseX;
+      this.mouseVelY = e.clientY - this.lastMouseY;
+      this.mouseX = e.clientX;
+      this.mouseY = e.clientY;
+      this.lastMouseX = e.clientX;
+      this.lastMouseY = e.clientY;
+    });
+  }
+
+  applyTheme(themeName) {
+    const theme = THEMES[themeName];
+    if (!theme) return;
+    
+    this.currentTheme = themeName;
+    localStorage.setItem('kuroni_theme', themeName);
+    
+    // Apply colors
+    const root = document.documentElement;
+    root.style.setProperty('--orange', theme.colors.primary);
+    root.style.setProperty('--orange2', theme.colors.secondary);
+    
+    // Apply background
+    if (theme.colors.bg.startsWith('linear-gradient')) {
+      document.body.style.background = theme.colors.bg;
+    } else {
+      document.body.style.background = theme.colors.bg;
+    }
+    
+    // Apply custom cursor
+    this.applyCursor(theme.cursor);
+    
+    // Recreate particles
+    this.createParticles(theme);
+  }
+
+  applyCursor(cursorType) {
+    const cursorEl = document.getElementById('cur');
+    const ringEl = document.getElementById('curRing');
+    
+    if (!cursorEl || !ringEl) return;
+    
+    // Reset
+    cursorEl.style.background = '';
+    cursorEl.style.backgroundImage = '';
+    cursorEl.style.borderRadius = '';
+    cursorEl.className = 'cur';
+    
+    switch(cursorType) {
+      case 'sakura':
+        cursorEl.innerHTML = '🌸';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(255,182,193,0.5)';
+        break;
+        
+      case 'ladybug':
+        cursorEl.innerHTML = '🐞';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(126,249,204,0.5)';
+        break;
+        
+      case 'leaf':
+        cursorEl.innerHTML = '🍁';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(212,69,12,0.5)';
+        break;
+        
+      case 'snowflake':
+        cursorEl.innerHTML = '❄️';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(135,206,235,0.5)';
+        break;
+        
+      default:
+        cursorEl.innerHTML = '';
+        cursorEl.style.background = '#fff';
+        cursorEl.style.width = '11px';
+        cursorEl.style.height = '11px';
+        cursorEl.style.borderRadius = '50%';
+        ringEl.style.borderColor = 'rgba(255,255,255,0.35)';
+    }
+  }
+
+  setupCanvas() {
+    // Find existing particle canvas or create one
+    this.canvas = document.getElementById('pcv');
+    if (!this.canvas) {
+      // Create if doesn't exist
+      this.canvas = document.createElement('canvas');
+      this.canvas.id = 'pcv';
+      this.canvas.style.position = 'fixed';
+      this.canvas.style.top = '0';
+      this.canvas.style.left = '0';
+      this.canvas.style.width = '100%';
+      this.canvas.style.height = '100%';
+      this.canvas.style.pointerEvents = 'none';
+      this.canvas.style.zIndex = '1';
+      document.body.insertBefore(this.canvas, document.body.firstChild);
+    }
+    
+    this.ctx = this.canvas.getContext('2d');
+    this.resizeCanvas();
+    window.addEventListener('resize', () => this.resizeCanvas());
+  }
+
+  resizeCanvas() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  }
+
+  createParticles(theme) {
+    this.particles = [];
+    const config = theme.particles;
+    
+    for (let i = 0; i < config.count; i++) {
+      this.particles.push(this.createParticle(config.type, config.color));
+    }
+  }
+
+  createParticle(type, baseColor) {
+    const p = {
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: Math.random() * 0.5 + 0.2,
+      size: Math.random() * 4 + 2,
+      opacity: Math.random() * 0.4 + 0.2,
+      rotation: Math.random() * Math.PI * 2,
+      rotationSpeed: (Math.random() - 0.5) * 0.05,
+      type: type,
+      baseColor: baseColor,
+      // Physics properties
+      mass: 1,
+      affected: false,
+      affectedTime: 0
+    };
+    
+    // Type-specific properties
+    switch(type) {
+      case 'sakura':
+        p.size = Math.random() * 8 + 6;
+        p.vy = Math.random() * 0.3 + 0.1;
+        p.vx = Math.sin(Date.now() * 0.001 + p.x) * 0.3;
+        p.swayPhase = Math.random() * Math.PI * 2;
+        break;
+        
+      case 'leaves':
+        p.size = Math.random() * 10 + 8;
+        p.vy = Math.random() * 0.4 + 0.2;
+        p.rotationSpeed = (Math.random() - 0.5) * 0.1;
+        p.swayPhase = Math.random() * Math.PI * 2;
+        break;
+        
+      case 'snow':
+        p.size = Math.random() * 3 + 2;
+        p.vy = Math.random() * 0.5 + 0.1;
+        p.vx = Math.sin(Date.now() * 0.001 + p.x) * 0.2;
+        break;
+        
+      case 'bubbles':
+        p.size = Math.random() * 15 + 8;
+        p.vy = -Math.random() * 0.3 - 0.1; // Float up
+        p.vx = (Math.random() - 0.5) * 0.2;
+        break;
+        
+      default: // dots
+        p.size = Math.random() * 1.5 + 0.4;
+        p.vx = (Math.random() - 0.5) * 0.2;
+        p.vy = (Math.random() - 0.5) * 0.2;
+    }
+    
+    return p;
+  }
+
+  updateParticle(p) {
+    const theme = THEMES[this.currentTheme];
+    const physics = theme.physics && (p.type === 'sakura' || p.type === 'leaves');
+    
+    // Check cursor interaction
+    if (physics) {
+      const dx = p.x - this.mouseX;
+      const dy = p.y - this.mouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const interactionRadius = 80;
+      
+      if (dist < interactionRadius && (Math.abs(this.mouseVelX) > 2 || Math.abs(this.mouseVelY) > 2)) {
+        // Apply force based on cursor velocity
+        const force = (interactionRadius - dist) / interactionRadius;
+        const angle = Math.atan2(dy, dx);
+        const speed = Math.sqrt(this.mouseVelX * this.mouseVelX + this.mouseVelY * this.mouseVelY);
+        
+        p.vx += Math.cos(angle) * speed * force * 0.3;
+        p.vy += Math.sin(angle) * speed * force * 0.3;
+        p.rotationSpeed += (Math.random() - 0.5) * 0.3;
+        p.affected = true;
+        p.affectedTime = Date.now();
+      }
+      
+      // Decay velocity over time
+      if (p.affected && Date.now() - p.affectedTime > 100) {
+        p.vx *= 0.95;
+        p.vy *= 0.95;
+        p.rotationSpeed *= 0.95;
+        
+        if (Math.abs(p.vx) < 0.1 && Math.abs(p.vy) < 0.1) {
+          p.affected = false;
+        }
+      }
+      
+      // Restore natural falling if not affected
+      if (!p.affected) {
+        if (p.type === 'sakura') {
+          p.vy += (0.2 - p.vy) * 0.01;
+          p.vx = Math.sin(Date.now() * 0.001 + p.swayPhase) * 0.3;
+        } else if (p.type === 'leaves') {
+          p.vy += (0.3 - p.vy) * 0.01;
+          p.vx = Math.sin(Date.now() * 0.0015 + p.swayPhase) * 0.4;
+        }
+      }
+    }
+    
+    // Standard sway for non-physics particles
+    if (p.type === 'snow' && !physics) {
+      p.vx = Math.sin(Date.now() * 0.001 + p.x * 0.01) * 0.3;
+    }
+    
+    // Update position
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rotation += p.rotationSpeed;
+    
+    // Wrap around edges
+    if (p.x < -50) p.x = window.innerWidth + 50;
+    if (p.x > window.innerWidth + 50) p.x = -50;
+    if (p.y > window.innerHeight + 50) {
+      p.y = -50;
+      p.x = Math.random() * window.innerWidth;
+    }
+    if (p.y < -50 && p.vy < 0) { // For bubbles
+      p.y = window.innerHeight + 50;
+    }
+  }
+
+  drawParticle(p) {
+    this.ctx.save();
+    this.ctx.translate(p.x, p.y);
+    this.ctx.rotate(p.rotation);
+    this.ctx.globalAlpha = p.opacity;
+    
+    switch(p.type) {
+      case 'sakura':
+        this.drawSakuraPetal(p);
+        break;
+      case 'leaves':
+        this.drawMapleLeaf(p);
+        break;
+      case 'snow':
+        this.drawSnowflake(p);
+        break;
+      case 'bubbles':
+        this.drawBubble(p);
+        break;
+      default:
+        this.ctx.beginPath();
+        this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        this.ctx.fillStyle = p.baseColor + p.opacity + ')';
+        this.ctx.fill();
+    }
+    
+    this.ctx.restore();
+  }
+
+  drawSakuraPetal(p) {
+    const size = p.size;
+    this.ctx.fillStyle = p.baseColor + p.opacity + ')';
+    
+    // Five petals
+    for (let i = 0; i < 5; i++) {
+      this.ctx.save();
+      this.ctx.rotate((Math.PI * 2 / 5) * i);
+      this.ctx.beginPath();
+      this.ctx.ellipse(size * 0.4, 0, size * 0.5, size * 0.3, 0, 0, Math.PI * 2);
+      this.ctx.fill();
+      this.ctx.restore();
+    }
+    
+    // Center
+    this.ctx.fillStyle = 'rgba(255,220,230,' + (p.opacity * 0.8) + ')';
+    this.ctx.beginPath();
+    this.ctx.arc(0, 0, size * 0.2, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
+  drawMapleLeaf(p) {
+    const size = p.size;
+    const colors = ['rgba(212,69,12,', 'rgba(255,140,0,', 'rgba(184,34,11,'];
+    this.ctx.fillStyle = colors[Math.floor(p.x * 3 / window.innerWidth)] + p.opacity + ')';
+    
+    this.ctx.beginPath();
+    // Simple maple leaf shape
+    this.ctx.moveTo(0, -size);
+    this.ctx.quadraticCurveTo(size * 0.6, -size * 0.3, size * 0.8, 0);
+    this.ctx.quadraticCurveTo(size * 0.4, size * 0.3, 0, size * 0.8);
+    this.ctx.quadraticCurveTo(-size * 0.4, size * 0.3, -size * 0.8, 0);
+    this.ctx.quadraticCurveTo(-size * 0.6, -size * 0.3, 0, -size);
+    this.ctx.fill();
+    
+    // Stem
+    this.ctx.strokeStyle = 'rgba(139,69,19,' + p.opacity + ')';
+    this.ctx.lineWidth = size * 0.1;
+    this.ctx.beginPath();
+    this.ctx.moveTo(0, size * 0.8);
+    this.ctx.lineTo(0, size * 1.2);
+    this.ctx.stroke();
+  }
+
+  drawSnowflake(p) {
+    const size = p.size;
+    this.ctx.strokeStyle = p.baseColor + p.opacity + ')';
+    this.ctx.lineWidth = 1;
+    
+    for (let i = 0; i < 6; i++) {
+      this.ctx.save();
+      this.ctx.rotate((Math.PI / 3) * i);
+      this.ctx.beginPath();
+      this.ctx.moveTo(0, 0);
+      this.ctx.lineTo(0, -size);
+      this.ctx.moveTo(0, -size * 0.5);
+      this.ctx.lineTo(-size * 0.2, -size * 0.7);
+      this.ctx.moveTo(0, -size * 0.5);
+      this.ctx.lineTo(size * 0.2, -size * 0.7);
+      this.ctx.stroke();
+      this.ctx.restore();
+    }
+  }
+
+  drawBubble(p) {
+    const gradient = this.ctx.createRadialGradient(-p.size * 0.3, -p.size * 0.3, 0, 0, 0, p.size);
+    gradient.addColorStop(0, 'rgba(255,255,255,0.8)');
+    gradient.addColorStop(0.5, p.baseColor + (p.opacity * 0.5) + ')');
+    gradient.addColorStop(1, p.baseColor + (p.opacity * 0.2) + ')');
+    
+    this.ctx.beginPath();
+    this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+    this.ctx.fillStyle = gradient;
+    this.ctx.fill();
+    
+    // Highlight
+    this.ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    this.ctx.beginPath();
+    this.ctx.arc(-p.size * 0.3, -p.size * 0.3, p.size * 0.3, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
+  startAnimation() {
+    const animate = () => {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      
+      this.particles.forEach(p => {
+        this.updateParticle(p);
+        this.drawParticle(p);
+      });
+      
+      this.animationId = requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  setupThemeSwitcher() {
+    // Create theme switcher UI if it doesn't exist
+    if (document.getElementById('theme-switcher')) return;
+    
+    const switcher = document.createElement('div');
+    switcher.id = 'theme-switcher';
+    switcher.innerHTML = `
+      <button class="theme-toggle" id="themeToggle" title="Change Theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="theme-menu" id="themeMenu">
+        <div class="theme-option" data-theme="default">Default 🎨</div>
+        <div class="theme-option" data-theme="spring">Spring 🌸</div>
+        <div class="theme-option" data-theme="summer">Summer ☀️</div>
+        <div class="theme-option" data-theme="autumn">Autumn 🍂</div>
+        <div class="theme-option" data-theme="winter">Winter ❄️</div>
+      </div>
+    `;
+    
+    // Add styles
+    const style = document.createElement('style');
+    style.textContent = `
+      #theme-switcher{position:fixed;bottom:2rem;right:2rem;z-index:9998;}
+      .theme-toggle{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.08);
+        backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);cursor:pointer;
+        display:flex;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+      .theme-toggle:hover{background:rgba(255,255,255,.15);transform:scale(1.1);}
+      .theme-toggle svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.3));}
+      .theme-menu{position:absolute;bottom:60px;right:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);
+        border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.5rem;min-width:150px;
+        opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+      .theme-menu.active{opacity:1;pointer-events:all;transform:translateY(0);}
+      .theme-option{padding:.7rem 1rem;cursor:pointer;border-radius:8px;transition:background .2s;
+        font-size:.9rem;color:#fff;white-space:nowrap;}
+      .theme-option:hover{background:rgba(255,255,255,.1);}
+      .theme-option.active{background:rgba(255,255,255,.15);font-weight:600;}
+      @media(max-width:768px){
+        #theme-switcher{bottom:1rem;right:1rem;}
+        .theme-toggle{width:44px;height:44px;}
+      }
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(switcher);
+    
+    // Event listeners
+    const toggle = document.getElementById('themeToggle');
+    const menu = document.getElementById('themeMenu');
+    
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) {
+        menu.classList.remove('active');
+      }
+    });
+    
+    // Theme selection
+    document.querySelectorAll('.theme-option').forEach(option => {
+      if (option.dataset.theme === this.currentTheme) {
+        option.classList.add('active');
+      }
+      
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+        option.classList.add('active');
+        this.applyTheme(option.dataset.theme);
+        menu.classList.remove('active');
+      });
+    });
+  }
+
+  destroy() {
+    if (this.animationId) {
+      cancelAnimationFrame(this.animationId);
+    }
+  }
+}
+
+// Auto-initialize
+let themeSystem;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    themeSystem = new ThemeSystem();
+    themeSystem.init();
+  });
+} else {
+  themeSystem = new ThemeSystem();
+  themeSystem.init();
+}
+
+</script>
+</body>
+</html>

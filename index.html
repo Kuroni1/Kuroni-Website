@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KURONI — Premium Digital Solutions</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        :root{--black:#000;--white:#fff;--gray:#a1a1a6;--border:rgba(255,255,255,0.08);--orange:#e8850a;--orange2:#f5a623;}
+        html{scroll-behavior:smooth;}
+        body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+        .cur{width:12px;height:12px;background:var(--white);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+        .cur-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s,left .12s ease-out,top .12s ease-out;}
+        #scrollBar{position:fixed;top:0;left:0;height:2px;z-index:9999;background:linear-gradient(90deg,var(--orange),var(--orange2),#fff);width:0%;}
+        header{position:fixed;top:0;left:0;right:0;z-index:900;padding:.85rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.82);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);animation:slideDown .7s ease-out;}
+        @keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+        
+        .logo-wrap:hover{opacity:.85;}
+        
+        
+        .header-right{display:flex;align-items:center;gap:1rem;}
+        .btn-header-login{padding:.55rem 1.3rem;border-radius:30px;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--white);font-size:.85rem;font-weight:500;cursor:pointer;transition:all .3s;text-decoration:none;}
+        .btn-header-login:hover{background:rgba(255,255,255,.18);transform:translateY(-1px);}
+        .lang-wrap{position:relative;}
+        .lang-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;}
+        .lang-btn:hover{background:rgba(255,255,255,.15);}
+        .lang-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:rgba(16,16,16,.98);border:1px solid var(--border);border-radius:16px;padding:.5rem;min-width:160px;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.6);}
+        .lang-wrap:hover .lang-dropdown,.lang-wrap:focus-within .lang-dropdown{opacity:1;transform:translateY(0) scale(1);pointer-events:all;}
+        .lang-option{display:flex;align-items:center;gap:.7rem;padding:.65rem 1rem;border-radius:10px;cursor:pointer;transition:background .2s;font-size:.9rem;}
+        .lang-option:hover{background:rgba(255,255,255,.08);}
+        .lang-option.active{background:rgba(255,255,255,.1);font-weight:600;}
+        
+        .menu-icon:hover{opacity:.6;}
+        
+        
+        
+        
+        
+        }
+        .mobile-nav a:hover{color:var(--orange);}
+        
+        
+        .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 6rem;position:relative;overflow:hidden;}
+        #particles{position:absolute;inset:0;pointer-events:none;z-index:0;}
+        .hero-content{position:relative;z-index:1;}
+        .hero-badge{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.3rem;border-radius:30px;background:rgba(232,133,10,.1);border:1px solid rgba(232,133,10,.3);font-size:.85rem;color:var(--orange2);margin-bottom:2rem;animation:fadeUp .9s ease-out .2s both;}
+        .hero-logo-big{width:100px;height:100px;border-radius:24px;object-fit:cover;margin:0 auto 1.5rem;display:block;animation:fadeUp .9s ease-out .1s both,floatLogo 6s ease-in-out infinite 1s;filter:drop-shadow(0 0 40px rgba(232,133,10,.3));}
+        @keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        .hero h1{font-size:clamp(4rem,15vw,9rem);font-weight:800;letter-spacing:-.05em;background:linear-gradient(135deg,#fff 0%,#aaa 60%,var(--orange) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.8rem;animation:fadeUp .9s ease-out .35s both;line-height:.95;}
+        .hero-sub{font-size:1.2rem;color:var(--gray);margin-bottom:.5rem;font-weight:300;animation:fadeUp .9s ease-out .5s both;}
+        .hero-desc{max-width:600px;font-size:1.05rem;color:var(--gray);line-height:1.85;margin:0 auto 3.5rem;animation:fadeUp .9s ease-out .65s both;}
+        .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s ease-out .8s both;}
+        .btn-primary{padding:1rem 2.4rem;background:var(--white);color:var(--black);border-radius:30px;font-weight:700;text-decoration:none;font-size:1rem;transition:all .4s cubic-bezier(.4,0,.2,1);border:2px solid var(--white);}
+        .btn-primary:hover{background:var(--orange);border-color:var(--orange);color:var(--white);transform:translateY(-5px);box-shadow:0 15px 40px rgba(232,133,10,.4);}
+        .btn-secondary{padding:1rem 2.4rem;background:transparent;color:var(--white);border-radius:30px;font-weight:500;text-decoration:none;font-size:1rem;border:1px solid var(--border);transition:all .4s ease;}
+        .btn-secondary:hover{background:rgba(255,255,255,.08);transform:translateY(-5px);}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.2);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;animation:fadeUp 1s ease-out 1.2s both;}
+        .scroll-arrow{width:22px;height:22px;border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);transform:rotate(45deg);animation:bounce 2s ease-in-out infinite;}
+        @keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+        .stats-strip{max-width:1100px;margin:0 auto 2rem;padding:0 1.5rem;}
+        .stats-inner{display:grid;grid-template-columns:repeat(3,1fr);border-radius:24px;overflow:hidden;border:1px solid var(--border);background:rgba(255,255,255,.02);}
+        .stat-item{padding:2rem;text-align:center;border-right:1px solid var(--border);transition:background .3s;}
+        .stat-item:last-child{border-right:none;}
+        .stat-item:hover{background:rgba(255,255,255,.04);}
+        .stat-num{font-size:2.2rem;font-weight:700;color:var(--orange2);margin-bottom:.3rem;}
+        .stat-label{font-size:.82rem;color:var(--gray);}
+        .products{padding:2rem 0 5rem;}
+        .product-card{max-width:1100px;margin:0 auto 2.5rem;padding:0 1.5rem;}
+        .tilt-wrap{transform-style:preserve-3d;perspective:1200px;}
+        .product-inner{border-radius:32px;overflow:hidden;position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;cursor:pointer;border:1px solid var(--border);transition:box-shadow .5s,border-color .4s;transform-style:preserve-3d;will-change:transform;}
+        .product-inner:hover{box-shadow:0 40px 100px rgba(0,0,0,.7);border-color:rgba(255,255,255,.12);}
+        .product-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:brightness(.4);}
+        .product-inner:hover .product-bg{transform:scale(1.08);filter:brightness(.55);}
+        .product-bg-gradient{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.3) 60%,transparent 100%);}
+        .product-shine{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;border-radius:inherit;}
+        .product-inner:hover .product-shine{opacity:1;}
+        .product-content{position:relative;z-index:2;}
+        .product-eyebrow{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.8rem;}
+        .product-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;letter-spacing:-.03em;margin-bottom:.8rem;line-height:1.1;}
+        .product-desc{color:rgba(255,255,255,.58);font-size:.93rem;line-height:1.75;max-width:520px;margin-bottom:2rem;}
+        .product-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+        .product-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.8rem;border-radius:30px;font-weight:600;text-decoration:none;font-size:.88rem;transition:all .35s cubic-bezier(.4,0,.2,1);}
+        .product-btn-white{background:var(--white);color:var(--black);}
+        .product-btn-white:hover{background:var(--orange);color:var(--white);transform:translateX(6px) translateY(-2px);box-shadow:0 8px 30px rgba(232,133,10,.4);}
+        .product-btn-outline{background:rgba(255,255,255,.08);color:var(--white);border:1px solid rgba(255,255,255,.2);}
+        .product-btn-outline:hover{background:rgba(255,255,255,.18);transform:translateX(6px);}
+        .card-num{position:absolute;top:2rem;right:2rem;z-index:3;font-size:5rem;font-weight:800;color:rgba(255,255,255,.04);letter-spacing:-.05em;line-height:1;pointer-events:none;}
+        .card-web{background:linear-gradient(135deg,#020818,#041530);}
+        .card-game{background:linear-gradient(135deg,#060214,#100520);}
+        #adminPullZone{height:70px;width:100%;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,0);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;cursor:ns-resize;user-select:none;transition:color .5s;}
+        #adminPullZone.hinting{color:rgba(255,255,255,.07);}
+        #pullIndicator{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:180px;height:2px;border-radius:2px;z-index:800;}
+        #pullBar{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--white));border-radius:2px;}
+        .social-bar{background:rgba(255,255,255,.015);border-top:1px solid var(--border);padding:2.5rem 2rem 2rem;}
+        .social-bar-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+        .social-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);}
+        .social-links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+        .social-card{display:flex;align-items:center;gap:.75rem;padding:.8rem 1.5rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-decoration:none;color:var(--white);font-size:.88rem;font-weight:500;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+        .social-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;border-radius:inherit;}
+        .social-card:hover{transform:translateY(-7px) scale(1.04);}
+        .social-card:hover::before{opacity:1;}
+        .sc-yt::before{background:linear-gradient(135deg,rgba(255,0,0,.15),transparent);}
+        .sc-yt:hover{box-shadow:0 12px 40px rgba(255,0,0,.2);border-color:rgba(255,0,0,.3);}
+        .sc-tt::before{background:linear-gradient(135deg,rgba(0,242,234,.08),rgba(238,29,82,.08));}
+        .sc-tt:hover{box-shadow:0 12px 40px rgba(0,200,200,.15);border-color:rgba(0,200,200,.25);}
+        .sc-ig::before{background:linear-gradient(135deg,rgba(255,100,50,.1),rgba(200,50,200,.1));}
+        .sc-ig:hover{box-shadow:0 12px 40px rgba(200,80,50,.2);border-color:rgba(200,80,150,.3);}
+        .si{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex-shrink:0;}
+        .st{position:relative;z-index:1;}
+        .sn{display:block;font-size:.9rem;font-weight:600;}
+        .sh{display:block;font-size:.7rem;color:var(--gray);}
+        footer{max-width:1100px;margin:0 auto;padding:4rem 2rem 2rem;border-top:1px solid var(--border);}
+        .footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:3rem;margin-bottom:3rem;}
+        .footer-logo-col p{color:var(--gray);font-size:.88rem;line-height:1.7;margin-top:.8rem;}
+        .footer-col h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin-bottom:1.2rem;font-weight:600;}
+        .footer-col ul{list-style:none;}
+        .footer-col li{margin-bottom:.7rem;}
+        .footer-col a{color:var(--white);text-decoration:none;font-size:.88rem;transition:all .2s;display:inline-block;}
+        .footer-col a:hover{color:var(--orange);transform:translateX(4px);}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem;}
+        .footer-bottom p,.footer-bottom a{color:var(--gray);font-size:.8rem;text-decoration:none;}
+        .footer-bottom a{margin-left:1.5rem;transition:color .2s;}
+        .footer-bottom a:hover{color:var(--white);}
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(16px);}
+        .overlay.show{display:flex;}
+        .auth-modal{background:#0f0f0f;border:1px solid var(--border);border-radius:28px;padding:2.5rem;width:100%;max-width:420px;margin:1rem;animation:slideUpModal .4s cubic-bezier(.4,0,.2,1);}
+        @keyframes slideUpModal{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+        .auth-close{float:right;font-size:1.5rem;cursor:pointer;color:var(--gray);line-height:1;background:none;border:none;font-family:inherit;transition:color .2s;}
+        .auth-close:hover{color:var(--white);}
+        .auth-tabs{display:flex;gap:.4rem;margin:1.5rem 0 2rem;border-bottom:1px solid var(--border);padding-bottom:1rem;}
+        .auth-tab{padding:.5rem 1.2rem;border-radius:20px;cursor:pointer;font-size:.9rem;color:var(--gray);background:transparent;border:none;font-family:inherit;transition:all .3s;}
+        .auth-tab.active{background:var(--white);color:var(--black);font-weight:700;}
+        .auth-title{font-size:1.5rem;font-weight:700;margin-bottom:.4rem;}
+        .auth-subtitle{color:var(--gray);font-size:.9rem;margin-bottom:1.5rem;}
+        .auth-form{display:none;} .auth-form.active{display:block;}
+        .auth-ig{margin-bottom:1.2rem;}
+        .auth-ig label{display:block;font-size:.82rem;color:var(--gray);margin-bottom:.4rem;}
+        .auth-ig input{width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:var(--white);font-size:.95rem;font-family:inherit;transition:all .3s;}
+        .auth-ig input:focus{outline:none;border-color:rgba(255,255,255,.35);}
+        .btn-auth{width:100%;padding:1rem;background:var(--white);color:var(--black);border:none;border-radius:30px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:.5rem;transition:all .3s;}
+        .btn-auth:hover{background:var(--orange);box-shadow:0 8px 30px rgba(232,133,10,.4);}
+        .auth-msg{margin-top:1rem;font-size:.85rem;text-align:center;}
+        .auth-msg.error{color:#ff6b6b;} .auth-msg.success{color:#6bff9e;}
+        .dash-wrap{text-align:center;padding:1rem 0;}
+        .dash-wrap h3{margin-bottom:.5rem;}
+        .dash-wrap p{color:var(--gray);font-size:.9rem;}
+        .btn-logout{margin-top:1.5rem;padding:.7rem 2rem;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--white);cursor:pointer;font-family:inherit;font-size:.9rem;transition:all .3s;}
+        .btn-logout:hover{background:rgba(255,80,80,.18);border-color:rgba(255,80,80,.3);}
+        .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:3000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(24px);}
+        .admin-overlay.show{display:flex;}
+        .admin-modal{background:#080808;border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:2.5rem;width:100%;max-width:400px;margin:1rem;animation:slideUpModal .4s cubic-bezier(.4,0,.2,1);position:relative;}
+        .admin-close{position:absolute;top:1.2rem;right:1.5rem;font-size:1.5rem;cursor:pointer;color:var(--gray);background:none;border:none;font-family:inherit;}
+        .admin-close:hover{color:var(--white);}
+        .admin-badge{display:inline-block;padding:.3rem .9rem;border-radius:20px;background:rgba(255,50,50,.1);border:1px solid rgba(255,50,50,.25);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#ff6b6b;margin-bottom:1.5rem;}
+        #adminDashboard{display:none;}
+        .asr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+        .ast{padding:1rem;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-align:center;}
+        .asn{font-size:1.8rem;font-weight:700;margin-bottom:.2rem;}
+        .asl{font-size:.7rem;color:var(--gray);}
+        .admin-acts{display:flex;flex-direction:column;gap:.7rem;}
+        .aab{padding:.9rem 1.2rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--white);font-family:inherit;font-size:.87rem;cursor:pointer;text-align:left;transition:all .3s;display:flex;align-items:center;gap:.7rem;}
+        .aab:hover{background:rgba(255,255,255,.09);}
+        .reveal{opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.4,0,.2,1);}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+        .reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.25s}
+        @media(max-width:768px){.product-inner{min-height:320px;padding:2rem;}.hero-btns{flex-direction:column;align-items:center;}.stats-inner{grid-template-columns:1fr;}.stat-item{border-right:none;border-bottom:1px solid var(--border);}.stat-item:last-child{border-bottom:none;}.main-nav-links{display:none!important;}}
+    
+/* ═══════════════════════════════
+   SHARED HEADER & NAV — all pages
+═══════════════════════════════ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:.85rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.85);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);animation:slideDown .7s ease-out;}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo-wrap{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
+.logo-img{width:40px;height:40px;border-radius:10px;object-fit:cover;}
+.logo-text{font-size:1.1rem;font-weight:800;color:#fff;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .25s;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:#fff;}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--orange,#e8850a),var(--orange2,#f5a623));}
+.menu-icon{cursor:pointer;display:none;padding:.3rem;}
+@media(max-width:768px){.nav-links{display:none!important;}.menu-icon{display:block;}}
+.mob-nav{position:fixed;top:0;left:-100%;width:82%;max-width:380px;height:100vh;background:rgba(0,0,0,.98);backdrop-filter:blur(20px);z-index:1001;padding:5.5rem 2rem 2rem;transition:left .4s cubic-bezier(.4,0,.2,1);}
+.mob-nav.active{left:0;}
+.mob-nav a{display:block;color:#fff;text-decoration:none;font-size:1.6rem;font-weight:600;margin-bottom:1.5rem;opacity:0;transform:translateX(-20px);}
+.mob-nav.active a{animation:mobIn .45s ease-out forwards;}
+.mob-nav.active a:nth-child(2){animation-delay:.07s}.mob-nav.active a:nth-child(3){animation-delay:.14s}
+.mob-nav.active a:nth-child(4){animation-delay:.21s}.mob-nav.active a:nth-child(5){animation-delay:.28s}
+.mob-nav.active a:nth-child(6){animation-delay:.35s}.mob-nav.active a:nth-child(7){animation-delay:.42s}
+@keyframes mobIn{to{opacity:1;transform:translateX(0)}}
+.mob-nav a:hover{color:rgba(255,255,255,.6);}
+.close-mob{position:absolute;top:1.4rem;right:1.8rem;font-size:2.2rem;cursor:pointer;background:none;border:none;color:#fff;transition:transform .3s;line-height:1;}
+.close-mob:hover{transform:rotate(90deg);}
+.mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;opacity:0;pointer-events:none;transition:opacity .4s;}
+.mob-overlay.active{opacity:1;pointer-events:all;}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="scrollBar"></div>
+<div id="pullIndicator"><div id="pullBar"></div></div>
+
+<!-- HEADER -->
+<header>
+  <div class="menu-icon" onclick="openMob()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </div>
+  <a href="index.html" class="logo-wrap">
+    <img src="kuroni_logo_new.png" alt="KURONI" class="logo-img">
+    <span class="logo-text">KURONI</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="games.html">Games</a>
+    <a href="webdesign.html">Web Design</a>
+    <a href="reminder-clip.html">Reminder Clip</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+<nav class="mob-nav" id="mobNav">
+  <button class="close-mob" onclick="closeMob()">×</button>
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="games.html" onclick="closeMob()">Games</a>
+  <a href="webdesign.html" onclick="closeMob()">Web Design</a>
+  <a href="reminder-clip.html" onclick="closeMob()">Reminder Clip</a>
+  <a href="about.html" onclick="closeMob()">About</a>
+  <a href="contact.html" onclick="closeMob()">Contact</a>
+</nav>
+
+<section class="hero">
+    <canvas id="particles"></canvas>
+    <div class="hero-content">
+        <img src="kuroni_logo_new.png" alt="KURONI" class="hero-logo-big">
+        <div class="hero-badge">✦ <span data-en="Premium Digital Solutions" data-ja="プレミアムデジタルソリューション">Premium Digital Solutions</span></div>
+        <h1>KURONI</h1>
+        <p class="hero-sub">黒鬼 — Black Demons</p>
+        <p class="hero-desc" data-en="We craft premium web experiences and develop immersive games. We build hardware products that solve real problems. Based in Japan, creating for the world." data-ja="私たちはプレミアムなウェブ体験を作り、没入型ゲームを開発します。日本を拠点に、世界に向けて創造しています。">We craft premium web experiences and develop immersive games. We build hardware products that solve real problems. Based in Japan, creating for the world.</p>
+        <div class="hero-btns">
+            <a href="#" class="btn-primary" onclick="openAuth(event)" data-en="Client Login →" data-ja="クライアントログイン →">Client Login →</a>
+            <a href="#products" class="btn-secondary" data-en="Explore Our Work" data-ja="作品を見る">Explore Our Work</a>
+        </div>
+    </div>
+    <div class="scroll-hint"><div class="scroll-arrow"></div></div>
+</section>
+
+<div class="stats-strip reveal">
+    <div class="stats-inner">
+        <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label" data-en="Active Products" data-ja="製品">Active Products</div></div>
+        <div class="stat-item"><div class="stat-num">2025</div><div class="stat-label" data-en="Founded in Japan" data-ja="日本設立">Founded in Japan</div></div>
+        <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label" data-en="Ambition" data-ja="野心">Ambition</div></div>
+    </div>
+</div>
+
+<section class="products" id="products">
+    <!-- Card 1: Reminder Clip -->
+    <div class="product-card reveal tilt-wrap" data-tilt>
+        <div class="product-inner" onclick="window.location='reminder-clip.html'">
+            <img src="rc_model4.jpeg" alt="Reminder Clip" class="product-bg">
+            <div class="product-bg-gradient"></div>
+            <div class="product-shine"></div>
+            <div class="card-num">01</div>
+            <div class="product-content">
+                <div class="product-eyebrow" data-en="Hardware · In Development" data-ja="ハードウェア · 開発中">Hardware · In Development</div>
+                <h2 class="product-title" data-en="Reminder Clip" data-ja="リマインダークリップ">Reminder Clip</h2>
+                <p class="product-desc" data-en="Never leave what matters behind. A compact BLE smart tag that alerts you the moment you walk away from your essentials." data-ja="大切なものを忘れない。必需品から離れた瞬間に警告するコンパクトなBLEスマートタグ。">Never leave what matters behind. A compact BLE smart tag that alerts you the moment you walk away from your essentials.</p>
+                <div class="product-btns"><a href="reminder-clip.html" class="product-btn product-btn-white" data-en="Explore →" data-ja="詳しく見る →">Explore →</a></div>
+            </div>
+        </div>
+    </div>
+    <!-- Card 2: Web Design -->
+    <div class="product-card reveal reveal-d1 tilt-wrap" data-tilt>
+        <div class="product-inner card-web">
+            <div class="product-bg-gradient" style="background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,10,30,.55) 100%);"></div>
+            <div class="product-shine"></div>
+            <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;"><div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(80,140,255,.12),transparent);top:-80px;right:-80px;animation:pls 7s infinite;"></div><div style="position:absolute;font-size:9rem;right:2rem;top:50%;transform:translateY(-50%);opacity:.04;font-weight:800;">&lt;/&gt;</div></div>
+            <div class="card-num">02</div>
+            <div class="product-content">
+                <div class="product-eyebrow" data-en="Service · Active" data-ja="サービス · 稼働中">Service · Active</div>
+                <h2 class="product-title" data-en="Web Design & Development" data-ja="ウェブデザイン＆開発">Web Design &amp; Development</h2>
+                <p class="product-desc" data-en="Premium websites built to convert. Tailored design, modern technology, global reach." data-ja="コンバージョンのために構築されたプレミアムウェブサイト。">Premium websites built to convert. Tailored design, modern technology, global reach.</p>
+                <div class="product-btns">
+                    <a href="webdesign.html" class="product-btn product-btn-white" data-en="Apply for a Website →" data-ja="申し込む →">Apply for a Website →</a>
+                    <a href="#" class="product-btn product-btn-outline" onclick="openAuth(event)" data-en="Client Portal" data-ja="ポータル">Client Portal</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Card 3: Games -->
+    <div class="product-card reveal reveal-d2 tilt-wrap" data-tilt>
+        <div class="product-inner card-game">
+            <div class="product-bg-gradient" style="background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(10,0,25,.55) 100%);"></div>
+            <div class="product-shine"></div>
+            <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;"><div style="position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(160,100,255,.12),transparent);top:-60px;right:-60px;animation:pls 8s infinite .5s;"></div><div style="position:absolute;font-size:9rem;right:2rem;top:50%;transform:translateY(-50%);opacity:.04;">🎮</div></div>
+            <div class="card-num">03</div>
+            <div class="product-content">
+                <div class="product-eyebrow" data-en="Studio · In Development" data-ja="スタジオ · 開発中">Studio · In Development</div>
+                <h2 class="product-title" data-en="Game Development" data-ja="ゲーム開発">Game Development</h2>
+                <p class="product-desc" data-en="Immersive worlds, player-driven stories, experiences that push the limits of interactive entertainment." data-ja="没入型の世界とプレイヤー主導のストーリー。">Immersive worlds, player-driven stories, experiences that push the limits of interactive entertainment.</p>
+                <div class="product-btns"><a href="games.html" class="product-btn product-btn-white" data-en="See Our Games →" data-ja="ゲームを見る →">See Our Games →</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="adminPullZone"><span>▲ &nbsp; restricted</span></div>
+
+<!-- SOCIAL BAR -->
+<div class="social-bar">
+    <div class="social-bar-inner">
+        <span class="social-label" data-en="Follow Us" data-ja="フォローする">Follow Us</span>
+        <div class="social-links">
+            <a href="#" target="_blank" class="social-card sc-yt" id="ytLink">
+                <div class="si" style="background:rgba(255,0,0,.12);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#ff3333"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.7 12 21.8 12 21.8s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1C23.8 8.5 23.5 6.2 23.5 6.2zM9.7 15.5V8.4l8 3.6-8 3.5z"/></svg>
+                </div>
+                <div class="st"><span class="sn">YouTube</span><span class="sh" id="ytH">Add link in admin</span></div>
+            </a>
+            <a href="#" target="_blank" class="social-card sc-tt" id="ttLink">
+                <div class="si" style="background:rgba(0,242,234,.08);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.13 8.13 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+                </div>
+                <div class="st"><span class="sn">TikTok</span><span class="sh" id="ttH">Add link in admin</span></div>
+            </a>
+            <a href="#" target="_blank" class="social-card sc-ig" id="igLink">
+                <div class="si" style="background:rgba(200,100,50,.1);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8650a" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e8650a" stroke="none"/></svg>
+                </div>
+                <div class="st"><span class="sn">Instagram</span><span class="sh" id="igH">Add link in admin</span></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-top">
+        <div class="footer-logo-col">
+            <a href="#" class="logo-wrap"><img src="kuroni_logo_new.png" alt="KURONI" class="logo-img"><span class="logo-text">KURONI</span></a>
+            <p data-en="黒鬼 — Black Demons. Premium digital products. Based in Japan." data-ja="黒鬼。プレミアムデジタル製品。日本を拠点に。">黒鬼 — Black Demons. Premium digital products. Based in Japan.</p>
+        </div>
+        <div class="footer-col">
+            <h4 data-en="Products" data-ja="製品">Products</h4>
+            <ul><li><a href="reminder-clip.html">Reminder Clip</a></li><li><a href="games.html" data-en="Our Games" data-ja="ゲーム">Our Games</a></li></ul>
+        </div>
+        <div class="footer-col">
+            <h4 data-en="Services" data-ja="サービス">Services</h4>
+            <ul><li><a href="webdesign.html" data-en="Web Design" data-ja="ウェブデザイン">Web Design</a></li><li><a href="webdesign.html" data-en="Development" data-ja="開発">Development</a></li></ul>
+        </div>
+        <div class="footer-col">
+            <h4 data-en="Company" data-ja="会社">Company</h4>
+            <ul><li><a href="about.html" data-en="About Us" data-ja="私たちについて">About Us</a></li><li><a href="contact.html" data-en="Contact" data-ja="お問い合わせ">Contact</a></li><li><a href="#" onclick="openAuth(event)" data-en="Client Portal" data-ja="ポータル">Client Portal</a></li></ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 KURONI. All rights reserved.</p>
+        <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" onclick="closeBg(event)">
+    <div class="auth-modal">
+        <button class="auth-close" onclick="closeAuth()">×</button>
+        <div id="authOut">
+            <h2 class="auth-title" data-en="Client Portal" data-ja="クライアントポータル">Client Portal</h2>
+            <p class="auth-subtitle" data-en="Access your project dashboard." data-ja="ダッシュボードへアクセス。">Access your project dashboard.</p>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')" data-en="Sign In" data-ja="ログイン">Sign In</button>
+                <button class="auth-tab" onclick="switchTab('register')" data-en="Register" data-ja="登録">Register</button>
+            </div>
+            <form class="auth-form active" id="loginForm" onsubmit="doLogin(event)">
+                <div class="auth-ig"><label>Email</label><input type="email" id="le" placeholder="you@example.com" required></div>
+                <div class="auth-ig"><label data-en="Password" data-ja="パスワード">Password</label><input type="password" id="lp" placeholder="••••••••" required></div>
+                <button type="submit" class="btn-auth" data-en="Sign In" data-ja="ログイン">Sign In</button>
+                <p class="auth-msg" id="lm"></p>
+            </form>
+            <form class="auth-form" id="registerForm" onsubmit="doReg(event)">
+                <div class="auth-ig"><label data-en="Full Name" data-ja="お名前">Full Name</label><input type="text" id="rn" placeholder="Your name" required></div>
+                <div class="auth-ig"><label>Email</label><input type="email" id="re" placeholder="you@example.com" required></div>
+                <div class="auth-ig"><label data-en="Password" data-ja="パスワード">Password</label><input type="password" id="rp" placeholder="Min 8 characters" required minlength="8"></div>
+                <button type="submit" class="btn-auth" data-en="Create Account" data-ja="アカウント作成">Create Account</button>
+                <p class="auth-msg" id="rm"></p>
+            </form>
+        </div>
+        <div id="authIn" style="display:none;">
+            <div class="dash-wrap">
+                <h3 id="dg">Welcome!</h3>
+                <p data-en="Signed in to your KURONI client portal." data-ja="KURONIクライアントポータルにログイン中。">Signed in to your KURONI client portal.</p>
+                <p style="color:var(--gray);font-size:.8rem;margin-top:.5rem;" data-en="Full dashboard coming soon." data-ja="ダッシュボードは近日公開。">Full dashboard coming soon.</p>
+                <button class="btn-logout" onclick="doLogout()" data-en="Sign Out" data-ja="ログアウト">Sign Out</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-modal">
+        <button class="admin-close" onclick="closeAdmin()">×</button>
+        <div id="adminLV">
+            <div class="admin-badge">Restricted Access</div>
+            <h2 style="font-size:1.6rem;font-weight:700;margin-bottom:.4rem;">Admin Panel</h2>
+            <p style="color:var(--gray);font-size:.9rem;margin-bottom:2rem;">Authorised personnel only.</p>
+            <form onsubmit="doAdminLogin(event)">
+                <div class="auth-ig"><label>Username</label><input type="text" id="au" autocomplete="off" required style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:#fff;padding:.85rem;width:100%;font-family:inherit;font-size:.95rem;"></div>
+                <div class="auth-ig"><label>Password</label><input type="password" id="ap" autocomplete="off" required style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:#fff;padding:.85rem;width:100%;font-family:inherit;font-size:.95rem;"></div>
+                <button type="submit" class="btn-auth">Access Admin</button>
+                <p class="auth-msg error" id="am"></p>
+            </form>
+        </div>
+        <div id="adminDashboard">
+            <div class="admin-badge">Admin ✓</div>
+            <p style="font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;">KURONI Admin Panel</p>
+            <div class="asr">
+                <div class="ast"><div class="asn" id="cc">—</div><div class="asl">Clients</div></div>
+                <div class="ast"><div class="asn">3</div><div class="asl">Products</div></div>
+            </div>
+            <div class="admin-acts">
+                <button class="aab" onclick="adminClients()">👥  View Clients</button>
+                <button class="aab" onclick="adminSocials()">🔗  Edit Social Links</button>
+                <button class="aab" onclick="alert('Coming soon.')">📋  Web Applications</button>
+                <button class="aab" onclick="alert('Coming soon.')">✉️  Messages</button>
+                <button class="aab" onclick="adminLogout()" style="color:#ff6b6b;border-color:rgba(255,80,80,.2);">🚪  Sign Out</button>
+            </div>
+            <div id="clv" style="display:none;margin-top:1.5rem;">
+                <h4 style="margin-bottom:.8rem;font-size:.78rem;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;">Registered Clients</h4>
+                <div id="clb" style="max-height:160px;overflow-y:auto;font-size:.8rem;"></div>
+            </div>
+            <div id="sev" style="display:none;margin-top:1.5rem;">
+                <h4 style="margin-bottom:.8rem;font-size:.78rem;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;">Social Links</h4>
+                <div class="auth-ig"><label>YouTube URL</label><input type="url" id="syt" placeholder="https://youtube.com/@..." style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:#fff;padding:.7rem;width:100%;font-family:inherit;font-size:.88rem;"></div>
+                <div class="auth-ig"><label>TikTok URL</label><input type="url" id="stt" placeholder="https://tiktok.com/@..." style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:#fff;padding:.7rem;width:100%;font-family:inherit;font-size:.88rem;"></div>
+                <div class="auth-ig"><label>Instagram URL</label><input type="url" id="sig" placeholder="https://instagram.com/..." style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:#fff;padding:.7rem;width:100%;font-family:inherit;font-size:.88rem;"></div>
+                <button class="btn-auth" style="margin-top:.5rem;" onclick="saveSocials()">Save Links</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>@keyframes pls{0%,100%{transform:translate(-80px,-80px) scale(1);opacity:.6}50%{transform:translate(-80px,-80px) scale(1.3);opacity:.2}}</style>
+
+<script>
+// Cursor
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.product-inner,.lang-option,.social-card,.aab').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='52px';ring.style.height='52px';cur.style.background='var(--orange)';});
+    el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';ring.style.width='36px';ring.style.height='36px';cur.style.background='var(--white)';});
+});
+
+// Scroll bar
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('scrollBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+
+// Menu
+
+
+// Reveal
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.07}).observe(document.querySelector('.stats-strip'));
+document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.06}).observe(el));
+
+// Particles
+(()=>{const c=document.getElementById('particles'),ctx=c.getContext('2d');let W,H,pts=[];function sz(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}sz();window.addEventListener('resize',sz);for(let i=0;i<55;i++)pts.push({x:Math.random()*3000,y:Math.random()*2000,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4,o:Math.random()*.3+.08});function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${p.o})`;ctx.fill();});requestAnimationFrame(draw);}draw();})();
+
+// 3D Tilt
+document.querySelectorAll('[data-tilt]').forEach(w=>{
+    const inner=w.querySelector('.product-inner');
+    w.addEventListener('mousemove',e=>{
+        const r=w.getBoundingClientRect();
+        const x=((e.clientX-r.left)/r.width-.5)*18,y=((e.clientY-r.top)/r.height-.5)*-14;
+        inner.style.transform=`perspective(1200px) rotateY(${x}deg) rotateX(${y}deg) scale3d(1.02,1.02,1.02)`;
+        const sh=inner.querySelector('.product-shine');if(sh){const px=((e.clientX-r.left)/r.width)*100,py=((e.clientY-r.top)/r.height)*100;sh.style.background=`radial-gradient(circle at ${px}% ${py}%,rgba(255,255,255,.08) 0%,transparent 55%)`;}
+    });
+    w.addEventListener('mouseleave',()=>{inner.style.transform='perspective(1200px) rotateY(0) rotateX(0) scale3d(1,1,1)';});
+});
+
+// Language
+function setLang(l){
+    document.querySelectorAll('[data-'+l+']').forEach(el=>el.textContent=el.getAttribute('data-'+l));
+    document.querySelectorAll('.lang-option').forEach((o,i)=>o.classList.toggle('active',i===(l==='en'?0:1)));
+}
+
+// Social
+
+function adminSocials(){const v=document.getElementById('sev'),s=JSON.parse(localStorage.getItem('kuroni_socials')||'{}');document.getElementById('syt').value=s.yt||'';document.getElementById('stt').value=s.tt||'';document.getElementById('sig').value=s.ig||'';v.style.display=v.style.display==='none'?'block':'none';}
+function saveSocials(){const s={yt:document.getElementById('syt').value,tt:document.getElementById('stt').value,ig:document.getElementById('sig').value};localStorage.setItem('kuroni_socials',JSON.stringify(s));loadSocials();alert('Social links saved!');}
+
+// Auth
+const GU=()=>JSON.parse(localStorage.getItem('ku_users')||'[]');
+const SU=u=>localStorage.setItem('ku_users',JSON.stringify(u));
+const GS=()=>JSON.parse(localStorage.getItem('ku_sess')||'null');
+const SS=u=>localStorage.setItem('ku_sess',JSON.stringify(u));
+const CS=()=>localStorage.removeItem('ku_sess');
+function openAuth(e){if(e)e.preventDefault();const s=GS();document.getElementById('authOut').style.display=s?'none':'block';document.getElementById('authIn').style.display=s?'block':'none';if(s)document.getElementById('dg').textContent='Welcome back, '+s.name+'!';document.getElementById('authOverlay').classList.add('show');}
+function closeAuth(){document.getElementById('authOverlay').classList.remove('show');}
+function closeBg(e){if(e.target===document.getElementById('authOverlay'))closeAuth();}
+function switchTab(t){document.querySelectorAll('.auth-tab').forEach((x,i)=>x.classList.toggle('active',(t==='login'&&i===0)||(t==='register'&&i===1)));document.getElementById('loginForm').classList.toggle('active',t==='login');document.getElementById('registerForm').classList.toggle('active',t==='register');}
+function doLogin(e){e.preventDefault();const em=document.getElementById('le').value.trim().toLowerCase(),pw=document.getElementById('lp').value,u=GU().find(x=>x.email===em&&x.password===pw),m=document.getElementById('lm');if(u){SS(u);m.className='auth-msg success';m.textContent='Signed in!';setTimeout(()=>{document.getElementById('authOut').style.display='none';document.getElementById('authIn').style.display='block';document.getElementById('dg').textContent='Welcome back, '+u.name+'!';},600);}else{m.className='auth-msg error';m.textContent='Incorrect email or password.';}}
+function doReg(e){e.preventDefault();const nm=document.getElementById('rn').value.trim(),em=document.getElementById('re').value.trim().toLowerCase(),pw=document.getElementById('rp').value,m=document.getElementById('rm'),users=GU();if(users.find(x=>x.email===em)){m.className='auth-msg error';m.textContent='Email already registered.';return;}const nu={name:nm,email:em,password:pw,joined:new Date().toISOString()};users.push(nu);SU(users);SS(nu);m.className='auth-msg success';m.textContent='Account created! Welcome.';setTimeout(()=>{document.getElementById('authOut').style.display='none';document.getElementById('authIn').style.display='block';document.getElementById('dg').textContent='Welcome, '+nm+'!';},700);}
+function doLogout(){CS();document.getElementById('authOut').style.display='block';document.getElementById('authIn').style.display='none';document.getElementById('le').value='';document.getElementById('lp').value='';}
+
+// Admin pull
+const AU='kuroni040421',AP='AmmataHukapanHuttix17.1';
+const pz=document.getElementById('adminPullZone'),pb=document.getElementById('pullBar');
+let ps=null,pulling=false;
+const TH=80;
+pz.addEventListener('mouseenter',()=>pz.classList.add('hinting'));
+pz.addEventListener('mouseleave',()=>{if(!pulling)pz.classList.remove('hinting');});
+pz.addEventListener('mousedown',e=>{ps=e.clientY;pulling=true;});
+window.addEventListener('mousemove',e=>{if(!pulling)return;const d=ps-e.clientY,p=Math.max(0,Math.min(100,(d/TH)*100));pb.style.width=p+'%';if(p>=100){pulling=false;pb.style.width='0%';openAdmin();}});
+window.addEventListener('mouseup',()=>{pulling=false;pb.style.width='0%';});
+pz.addEventListener('touchstart',e=>{ps=e.touches[0].clientY;pulling=true;},{passive:true});
+window.addEventListener('touchmove',e=>{if(!pulling)return;const d=ps-e.touches[0].clientY,p=Math.max(0,Math.min(100,(d/TH)*100));pb.style.width=p+'%';if(p>=100){pulling=false;pb.style.width='0%';openAdmin();}},{passive:true});
+window.addEventListener('touchend',()=>{pulling=false;pb.style.width='0%';});
+function openAdmin(){document.getElementById('adminOverlay').classList.add('show');document.getElementById('au').value='';document.getElementById('ap').value='';document.getElementById('am').textContent='';document.getElementById('adminLV').style.display='block';document.getElementById('adminDashboard').style.display='none';}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('show');}
+function doAdminLogin(e){e.preventDefault();if(document.getElementById('au').value===AU&&document.getElementById('ap').value===AP){document.getElementById('adminLV').style.display='none';document.getElementById('adminDashboard').style.display='block';document.getElementById('cc').textContent=GU().length;}else{document.getElementById('am').textContent='Access denied.';document.getElementById('ap').value='';}}
+function adminLogout(){document.getElementById('adminLV').style.display='block';document.getElementById('adminDashboard').style.display='none';document.getElementById('clv').style.display='none';document.getElementById('sev').style.display='none';closeAdmin();}
+function adminClients(){const users=GU(),b=document.getElementById('clb'),v=document.getElementById('clv');document.getElementById('cc').textContent=users.length;b.innerHTML=users.length===0?'<p style="color:var(--gray)">No clients yet.</p>':users.map(u=>`<div style="padding:.4rem 0;border-bottom:1px solid var(--border)"><strong>${u.name}</strong> <span style="color:var(--gray)">${u.email}</span> <span style="float:right;color:var(--gray);font-size:.7rem">${new Date(u.joined).toLocaleDateString()}</span></div>`).join('');v.style.display=v.style.display==='none'?'block':'none';}
+// ── MOBILE NAV ──
+
+
+// ── MOBILE NAV ──
+function openMob(){document.getElementById('mobNav').classList.add('active');var o=document.getElementById('mobOverlay');if(o)o.classList.add('active');}
+function closeMob(){document.getElementById('mobNav').classList.remove('active');var o=document.getElementById('mobOverlay');if(o)o.classList.remove('active');}
+// ── SOCIALS ──
+function loadSocials(){
+  try{var s=JSON.parse(localStorage.getItem('kuroni_socials')||'{}');
+  function hf(u){var m=u&&u.match(/@[\w.]+/);return m?m[0]:'@KURONI';}
+  if(s.yt){var el=document.getElementById('ytL');if(el)el.href=s.yt;el=document.getElementById('ytH');if(el)el.textContent=hf(s.yt);}
+  if(s.tt){var el=document.getElementById('ttL');if(el)el.href=s.tt;el=document.getElementById('ttH');if(el)el.textContent=hf(s.tt);}
+  if(s.ig){var el=document.getElementById('igL');if(el)el.href=s.ig;el=document.getElementById('igH');if(el)el.textContent=hf(s.ig);}
+  }catch(e){}
+}
+loadSocials();
+
+// ═══════════════════════════════════════════════════════════════
+//                    SEASONAL THEME SYSTEM                      
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════
+//                    KURONI SEASONAL THEME SYSTEM
+// ═══════════════════════════════════════════════════════════════
+
+const THEMES = {
+  default: {
+    name: 'Default',
+    colors: {
+      primary: '#e8850a',
+      secondary: '#f5a623',
+      bg: '#000000',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'dots',
+      color: 'rgba(232,133,10,',
+      count: 50
+    },
+    cursor: 'default'
+  },
+  
+  spring: {
+    name: 'Spring 🌸',
+    colors: {
+      primary: '#ff6b9d',
+      secondary: '#ffc2d4',
+      bg: 'linear-gradient(180deg, #0a0a0a 0%, #1a0a0f 50%, #2a1520 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'sakura',
+      color: 'rgba(255,182,193,',
+      count: 30
+    },
+    cursor: 'sakura',
+    physics: true
+  },
+  
+  summer: {
+    name: 'Summer ☀️',
+    colors: {
+      primary: '#00d4aa',
+      secondary: '#7ef9cc',
+      bg: 'linear-gradient(180deg, #001a33 0%, #003d5c 50%, #006d7c 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'bubbles',
+      color: 'rgba(126,249,204,',
+      count: 25
+    },
+    cursor: 'ladybug',
+    physics: false
+  },
+  
+  autumn: {
+    name: 'Autumn 🍂',
+    colors: {
+      primary: '#d4450c',
+      secondary: '#f4a460',
+      bg: 'linear-gradient(180deg, #1a0f0a 0%, #2a1810 50%, #3d2515 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'leaves',
+      color: 'rgba(212,69,12,',
+      count: 35
+    },
+    cursor: 'leaf',
+    physics: true
+  },
+  
+  winter: {
+    name: 'Winter ❄️',
+    colors: {
+      primary: '#00bfff',
+      secondary: '#87ceeb',
+      bg: 'linear-gradient(180deg, #0a0f1a 0%, #1a2535 50%, #2a3a50 100%)',
+      text: '#ffffff'
+    },
+    particles: {
+      type: 'snow',
+      color: 'rgba(255,255,255,',
+      count: 60
+    },
+    cursor: 'snowflake',
+    physics: true
+  }
+};
+
+class ThemeSystem {
+  constructor() {
+    this.currentTheme = localStorage.getItem('kuroni_theme') || 'default';
+    this.particles = [];
+    this.canvas = null;
+    this.ctx = null;
+    this.animationId = null;
+    this.mouseX = 0;
+    this.mouseY = 0;
+    this.mouseVelX = 0;
+    this.mouseVelY = 0;
+    this.lastMouseX = 0;
+    this.lastMouseY = 0;
+  }
+
+  init() {
+    this.applyTheme(this.currentTheme);
+    this.setupCanvas();
+    this.setupThemeSwitcher();
+    this.startAnimation();
+    
+    // Track mouse for physics
+    document.addEventListener('mousemove', (e) => {
+      this.mouseVelX = e.clientX - this.lastMouseX;
+      this.mouseVelY = e.clientY - this.lastMouseY;
+      this.mouseX = e.clientX;
+      this.mouseY = e.clientY;
+      this.lastMouseX = e.clientX;
+      this.lastMouseY = e.clientY;
+    });
+  }
+
+  applyTheme(themeName) {
+    const theme = THEMES[themeName];
+    if (!theme) return;
+    
+    this.currentTheme = themeName;
+    localStorage.setItem('kuroni_theme', themeName);
+    
+    // Apply colors
+    const root = document.documentElement;
+    root.style.setProperty('--orange', theme.colors.primary);
+    root.style.setProperty('--orange2', theme.colors.secondary);
+    
+    // Apply background
+    if (theme.colors.bg.startsWith('linear-gradient')) {
+      document.body.style.background = theme.colors.bg;
+    } else {
+      document.body.style.background = theme.colors.bg;
+    }
+    
+    // Apply custom cursor
+    this.applyCursor(theme.cursor);
+    
+    // Recreate particles
+    this.createParticles(theme);
+  }
+
+  applyCursor(cursorType) {
+    const cursorEl = document.getElementById('cur');
+    const ringEl = document.getElementById('curRing');
+    
+    if (!cursorEl || !ringEl) return;
+    
+    // Reset
+    cursorEl.style.background = '';
+    cursorEl.style.backgroundImage = '';
+    cursorEl.style.borderRadius = '';
+    cursorEl.className = 'cur';
+    
+    switch(cursorType) {
+      case 'sakura':
+        cursorEl.innerHTML = '🌸';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(255,182,193,0.5)';
+        break;
+        
+      case 'ladybug':
+        cursorEl.innerHTML = '🐞';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(126,249,204,0.5)';
+        break;
+        
+      case 'leaf':
+        cursorEl.innerHTML = '🍁';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(212,69,12,0.5)';
+        break;
+        
+      case 'snowflake':
+        cursorEl.innerHTML = '❄️';
+        cursorEl.style.fontSize = '18px';
+        cursorEl.style.background = 'transparent';
+        cursorEl.style.width = '20px';
+        cursorEl.style.height = '20px';
+        ringEl.style.borderColor = 'rgba(135,206,235,0.5)';
+        break;
+        
+      default:
+        cursorEl.innerHTML = '';
+        cursorEl.style.background = '#fff';
+        cursorEl.style.width = '11px';
+        cursorEl.style.height = '11px';
+        cursorEl.style.borderRadius = '50%';
+        ringEl.style.borderColor = 'rgba(255,255,255,0.35)';
+    }
+  }
+
+  setupCanvas() {
+    // Find existing particle canvas or create one
+    this.canvas = document.getElementById('pcv');
+    if (!this.canvas) {
+      // Create if doesn't exist
+      this.canvas = document.createElement('canvas');
+      this.canvas.id = 'pcv';
+      this.canvas.style.position = 'fixed';
+      this.canvas.style.top = '0';
+      this.canvas.style.left = '0';
+      this.canvas.style.width = '100%';
+      this.canvas.style.height = '100%';
+      this.canvas.style.pointerEvents = 'none';
+      this.canvas.style.zIndex = '1';
+      document.body.insertBefore(this.canvas, document.body.firstChild);
+    }
+    
+    this.ctx = this.canvas.getContext('2d');
+    this.resizeCanvas();
+    window.addEventListener('resize', () => this.resizeCanvas());
+  }
+
+  resizeCanvas() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  }
+
+  createParticles(theme) {
+    this.particles = [];
+    const config = theme.particles;
+    
+    for (let i = 0; i < config.count; i++) {
+      this.particles.push(this.createParticle(config.type, config.color));
+    }
+  }
+
+  createParticle(type, baseColor) {
+    const p = {
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: Math.random() * 0.5 + 0.2,
+      size: Math.random() * 4 + 2,
+      opacity: Math.random() * 0.4 + 0.2,
+      rotation: Math.random() * Math.PI * 2,
+      rotationSpeed: (Math.random() - 0.5) * 0.05,
+      type: type,
+      baseColor: baseColor,
+      // Physics properties
+      mass: 1,
+      affected: false,
+      affectedTime: 0
+    };
+    
+    // Type-specific properties
+    switch(type) {
+      case 'sakura':
+        p.size = Math.random() * 8 + 6;
+        p.vy = Math.random() * 0.3 + 0.1;
+        p.vx = Math.sin(Date.now() * 0.001 + p.x) * 0.3;
+        p.swayPhase = Math.random() * Math.PI * 2;
+        break;
+        
+      case 'leaves':
+        p.size = Math.random() * 10 + 8;
+        p.vy = Math.random() * 0.4 + 0.2;
+        p.rotationSpeed = (Math.random() - 0.5) * 0.1;
+        p.swayPhase = Math.random() * Math.PI * 2;
+        break;
+        
+      case 'snow':
+        p.size = Math.random() * 3 + 2;
+        p.vy = Math.random() * 0.5 + 0.1;
+        p.vx = Math.sin(Date.now() * 0.001 + p.x) * 0.2;
+        break;
+        
+      case 'bubbles':
+        p.size = Math.random() * 15 + 8;
+        p.vy = -Math.random() * 0.3 - 0.1; // Float up
+        p.vx = (Math.random() - 0.5) * 0.2;
+        break;
+        
+      default: // dots
+        p.size = Math.random() * 1.5 + 0.4;
+        p.vx = (Math.random() - 0.5) * 0.2;
+        p.vy = (Math.random() - 0.5) * 0.2;
+    }
+    
+    return p;
+  }
+
+  updateParticle(p) {
+    const theme = THEMES[this.currentTheme];
+    const physics = theme.physics && (p.type === 'sakura' || p.type === 'leaves');
+    
+    // Check cursor interaction
+    if (physics) {
+      const dx = p.x - this.mouseX;
+      const dy = p.y - this.mouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const interactionRadius = 80;
+      
+      if (dist < interactionRadius && (Math.abs(this.mouseVelX) > 2 || Math.abs(this.mouseVelY) > 2)) {
+        // Apply force based on cursor velocity
+        const force = (interactionRadius - dist) / interactionRadius;
+        const angle = Math.atan2(dy, dx);
+        const speed = Math.sqrt(this.mouseVelX * this.mouseVelX + this.mouseVelY * this.mouseVelY);
+        
+        p.vx += Math.cos(angle) * speed * force * 0.3;
+        p.vy += Math.sin(angle) * speed * force * 0.3;
+        p.rotationSpeed += (Math.random() - 0.5) * 0.3;
+        p.affected = true;
+        p.affectedTime = Date.now();
+      }
+      
+      // Decay velocity over time
+      if (p.affected && Date.now() - p.affectedTime > 100) {
+        p.vx *= 0.95;
+        p.vy *= 0.95;
+        p.rotationSpeed *= 0.95;
+        
+        if (Math.abs(p.vx) < 0.1 && Math.abs(p.vy) < 0.1) {
+          p.affected = false;
+        }
+      }
+      
+      // Restore natural falling if not affected
+      if (!p.affected) {
+        if (p.type === 'sakura') {
+          p.vy += (0.2 - p.vy) * 0.01;
+          p.vx = Math.sin(Date.now() * 0.001 + p.swayPhase) * 0.3;
+        } else if (p.type === 'leaves') {
+          p.vy += (0.3 - p.vy) * 0.01;
+          p.vx = Math.sin(Date.now() * 0.0015 + p.swayPhase) * 0.4;
+        }
+      }
+    }
+    
+    // Standard sway for non-physics particles
+    if (p.type === 'snow' && !physics) {
+      p.vx = Math.sin(Date.now() * 0.001 + p.x * 0.01) * 0.3;
+    }
+    
+    // Update position
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rotation += p.rotationSpeed;
+    
+    // Wrap around edges
+    if (p.x < -50) p.x = window.innerWidth + 50;
+    if (p.x > window.innerWidth + 50) p.x = -50;
+    if (p.y > window.innerHeight + 50) {
+      p.y = -50;
+      p.x = Math.random() * window.innerWidth;
+    }
+    if (p.y < -50 && p.vy < 0) { // For bubbles
+      p.y = window.innerHeight + 50;
+    }
+  }
+
+  drawParticle(p) {
+    this.ctx.save();
+    this.ctx.translate(p.x, p.y);
+    this.ctx.rotate(p.rotation);
+    this.ctx.globalAlpha = p.opacity;
+    
+    switch(p.type) {
+      case 'sakura':
+        this.drawSakuraPetal(p);
+        break;
+      case 'leaves':
+        this.drawMapleLeaf(p);
+        break;
+      case 'snow':
+        this.drawSnowflake(p);
+        break;
+      case 'bubbles':
+        this.drawBubble(p);
+        break;
+      default:
+        this.ctx.beginPath();
+        this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        this.ctx.fillStyle = p.baseColor + p.opacity + ')';
+        this.ctx.fill();
+    }
+    
+    this.ctx.restore();
+  }
+
+  drawSakuraPetal(p) {
+    const size = p.size;
+    this.ctx.fillStyle = p.baseColor + p.opacity + ')';
+    
+    // Five petals
+    for (let i = 0; i < 5; i++) {
+      this.ctx.save();
+      this.ctx.rotate((Math.PI * 2 / 5) * i);
+      this.ctx.beginPath();
+      this.ctx.ellipse(size * 0.4, 0, size * 0.5, size * 0.3, 0, 0, Math.PI * 2);
+      this.ctx.fill();
+      this.ctx.restore();
+    }
+    
+    // Center
+    this.ctx.fillStyle = 'rgba(255,220,230,' + (p.opacity * 0.8) + ')';
+    this.ctx.beginPath();
+    this.ctx.arc(0, 0, size * 0.2, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
+  drawMapleLeaf(p) {
+    const size = p.size;
+    const colors = ['rgba(212,69,12,', 'rgba(255,140,0,', 'rgba(184,34,11,'];
+    this.ctx.fillStyle = colors[Math.floor(p.x * 3 / window.innerWidth)] + p.opacity + ')';
+    
+    this.ctx.beginPath();
+    // Simple maple leaf shape
+    this.ctx.moveTo(0, -size);
+    this.ctx.quadraticCurveTo(size * 0.6, -size * 0.3, size * 0.8, 0);
+    this.ctx.quadraticCurveTo(size * 0.4, size * 0.3, 0, size * 0.8);
+    this.ctx.quadraticCurveTo(-size * 0.4, size * 0.3, -size * 0.8, 0);
+    this.ctx.quadraticCurveTo(-size * 0.6, -size * 0.3, 0, -size);
+    this.ctx.fill();
+    
+    // Stem
+    this.ctx.strokeStyle = 'rgba(139,69,19,' + p.opacity + ')';
+    this.ctx.lineWidth = size * 0.1;
+    this.ctx.beginPath();
+    this.ctx.moveTo(0, size * 0.8);
+    this.ctx.lineTo(0, size * 1.2);
+    this.ctx.stroke();
+  }
+
+  drawSnowflake(p) {
+    const size = p.size;
+    this.ctx.strokeStyle = p.baseColor + p.opacity + ')';
+    this.ctx.lineWidth = 1;
+    
+    for (let i = 0; i < 6; i++) {
+      this.ctx.save();
+      this.ctx.rotate((Math.PI / 3) * i);
+      this.ctx.beginPath();
+      this.ctx.moveTo(0, 0);
+      this.ctx.lineTo(0, -size);
+      this.ctx.moveTo(0, -size * 0.5);
+      this.ctx.lineTo(-size * 0.2, -size * 0.7);
+      this.ctx.moveTo(0, -size * 0.5);
+      this.ctx.lineTo(size * 0.2, -size * 0.7);
+      this.ctx.stroke();
+      this.ctx.restore();
+    }
+  }
+
+  drawBubble(p) {
+    const gradient = this.ctx.createRadialGradient(-p.size * 0.3, -p.size * 0.3, 0, 0, 0, p.size);
+    gradient.addColorStop(0, 'rgba(255,255,255,0.8)');
+    gradient.addColorStop(0.5, p.baseColor + (p.opacity * 0.5) + ')');
+    gradient.addColorStop(1, p.baseColor + (p.opacity * 0.2) + ')');
+    
+    this.ctx.beginPath();
+    this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+    this.ctx.fillStyle = gradient;
+    this.ctx.fill();
+    
+    // Highlight
+    this.ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    this.ctx.beginPath();
+    this.ctx.arc(-p.size * 0.3, -p.size * 0.3, p.size * 0.3, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
+  startAnimation() {
+    const animate = () => {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      
+      this.particles.forEach(p => {
+        this.updateParticle(p);
+        this.drawParticle(p);
+      });
+      
+      this.animationId = requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  setupThemeSwitcher() {
+    // Create theme switcher UI if it doesn't exist
+    if (document.getElementById('theme-switcher')) return;
+    
+    const switcher = document.createElement('div');
+    switcher.id = 'theme-switcher';
+    switcher.innerHTML = `
+      <button class="theme-toggle" id="themeToggle" title="Change Theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="theme-menu" id="themeMenu">
+        <div class="theme-option" data-theme="default">Default 🎨</div>
+        <div class="theme-option" data-theme="spring">Spring 🌸</div>
+        <div class="theme-option" data-theme="summer">Summer ☀️</div>
+        <div class="theme-option" data-theme="autumn">Autumn 🍂</div>
+        <div class="theme-option" data-theme="winter">Winter ❄️</div>
+      </div>
+    `;
+    
+    // Add styles
+    const style = document.createElement('style');
+    style.textContent = `
+      #theme-switcher{position:fixed;bottom:2rem;right:2rem;z-index:9998;}
+      .theme-toggle{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.08);
+        backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);cursor:pointer;
+        display:flex;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+      .theme-toggle:hover{background:rgba(255,255,255,.15);transform:scale(1.1);}
+      .theme-toggle svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.3));}
+      .theme-menu{position:absolute;bottom:60px;right:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);
+        border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.5rem;min-width:150px;
+        opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+      .theme-menu.active{opacity:1;pointer-events:all;transform:translateY(0);}
+      .theme-option{padding:.7rem 1rem;cursor:pointer;border-radius:8px;transition:background .2s;
+        font-size:.9rem;color:#fff;white-space:nowrap;}
+      .theme-option:hover{background:rgba(255,255,255,.1);}
+      .theme-option.active{background:rgba(255,255,255,.15);font-weight:600;}
+      @media(max-width:768px){
+        #theme-switcher{bottom:1rem;right:1rem;}
+        .theme-toggle{width:44px;height:44px;}
+      }
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(switcher);
+    
+    // Event listeners
+    const toggle = document.getElementById('themeToggle');
+    const menu = document.getElementById('themeMenu');
+    
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) {
+        menu.classList.remove('active');
+      }
+    });
+    
+    // Theme selection
+    document.querySelectorAll('.theme-option').forEach(option => {
+      if (option.dataset.theme === this.currentTheme) {
+        option.classList.add('active');
+      }
+      
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+        option.classList.add('active');
+        this.applyTheme(option.dataset.theme);
+        menu.classList.remove('active');
+      });
+    });
+  }
+
+  destroy() {
+    if (this.animationId) {
+      cancelAnimationFrame(this.animationId);
+    }
+  }
+}
+
+// Auto-initialize
+let themeSystem;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    themeSystem = new ThemeSystem();
+    themeSystem.init();
+  });
+} else {
+  themeSystem = new ThemeSystem();
+  themeSystem.init();
+}
+
+</script>
+</body>
+</html>
